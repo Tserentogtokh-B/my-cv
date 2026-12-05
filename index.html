@@ -391,8 +391,6 @@
       background: var(--bg); border: 1px solid var(--line); padding: .28rem .65rem; border-radius: 7px;
     }
     .tags li.strong { color: var(--ink); border-color: rgba(200,75,47,.35); background: rgba(200,75,47,.06); font-weight: 500; }
-    .skills-note { margin-top: 1rem; font-size: .82rem; color: var(--ink3); display: flex; align-items: center; gap: .5rem; }
-    .skills-note i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(200,75,47,.35); background: rgba(200,75,47,.06); }
     .lang-list { list-style: none; }
     .lang-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem 0; font-size: .9rem; }
     .lang-list li + li { border-top: 1px solid var(--line); }
@@ -464,7 +462,7 @@
       html { font-size: 10px; scroll-padding-top: 0; }
       body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .wrap { width: 100%; }
-      .nav, .skip, .cta, .facts, .proj-media, .proj-links, .more-link, .contact, .sec-sub, .skills-note, footer { display: none !important; }
+      .nav, .skip, .cta, .facts, .proj-media, .proj-links, .more-link, .contact, .sec-sub, footer { display: none !important; }
       .print-only { display: block; }
       .js .reveal { opacity: 1 !important; transform: none !important; }
       .card, .proj, .job { box-shadow: none; }
@@ -575,8 +573,8 @@
         <span lang="en"><span class="line">Tserentogtokh</span> <span class="line"><em>Batbayar</em></span></span>
       </h1>
       <p class="lead">
-        <span lang="mn"><strong>Rookie Systems</strong>-д backend, fullstack болон машин сургалтын чиглэлээр ажилласан, МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. AI, алгоритм, computer vision ашиглан бодит ажилладаг програм бүтээх дуртай.</span>
-        <span lang="en">Final-year Computer Science student at NUM with hands-on backend, full-stack and machine-learning work at <strong>Rookie Systems</strong>. I like building things that actually run, with AI, algorithms and computer vision.</span>
+        <span lang="mn"><strong>Rookie Systems</strong>-д backend, fullstack болон машин сургалтын чиглэлээр ажиллаж байсан МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. Машин сургалт, веб хөгжүүлэлт, computer vision чиглэлээр бодит төслүүд хэрэгжүүлж ирсэн.</span>
+        <span lang="en">Final-year Computer Science student at NUM who has worked on backend, full-stack and machine-learning projects at <strong>Rookie Systems</strong>. I have delivered real projects in machine learning, web development and computer vision.</span>
       </p>
       <p class="status"><span class="dot" aria-hidden="true"></span>
         <span lang="mn">Бүтэн цагаар ажиллах боломжтой</span>
@@ -1001,12 +999,12 @@
     <div class="skills">
       <div class="card skill-group reveal">
         <h3><span class="ic" aria-hidden="true">&lt;/&gt;</span><span lang="mn">Програмчлалын хэл</span><span lang="en">Programming languages</span></h3>
-        <ul class="tags"><li class="strong">C / C++</li><li class="strong">JavaScript</li><li class="strong">HTML / CSS</li><li>SQL</li><li>Python</li><li>TypeScript</li><li>Java</li></ul>
+        <ul class="tags"><li>C / C++</li><li>JavaScript</li><li>HTML / CSS</li><li>SQL</li><li>Python</li><li>TypeScript</li><li>Java</li></ul>
       </div>
       <div class="card skill-group reveal">
         <h3><span class="ic" aria-hidden="true">⇄</span><span lang="mn">Backend, веб</span><span lang="en">Backend &amp; web</span></h3>
         <ul class="tags">
-          <li class="strong">PostgreSQL</li>
+          <li>PostgreSQL</li>
           <li>PostGIS</li>
           <li>Django / DRF</li>
           <li>FastAPI</li>
@@ -1055,7 +1053,7 @@
           <li>GitHub Actions CI</li>
           <li>Pygame</li>
           <li>Tkinter</li>
-          <li class="strong">PowerPoint</li>
+          <li>PowerPoint</li>
           <li>Excel</li>
           <li>Word</li>
           <li><span lang="mn">AI хэрэгслийг зохистой ашиглах</span><span lang="en">Responsible use of AI tools</span></li>
@@ -1071,7 +1069,7 @@
       <div class="card skill-group wide reveal">
         <h3><span class="ic" aria-hidden="true">✦</span><span lang="mn">Хувийн ур чадвар</span><span lang="en">Soft skills</span></h3>
         <ul class="tags">
-          <li class="strong"><span lang="mn">Үйлчлүүлэгчтэй харилцах</span><span lang="en">Client communication</span></li>
+          <li><span lang="mn">Үйлчлүүлэгчтэй харилцах</span><span lang="en">Client communication</span></li>
           <li><span lang="mn">Асуудал шийдвэрлэх</span><span lang="en">Problem solving</span></li>
           <li><span lang="mn">Багаар ажиллах</span><span lang="en">Teamwork</span></li>
           <li><span lang="mn">Баг хамт олонтой харилцах</span><span lang="en">Team communication</span></li>
@@ -1098,7 +1096,6 @@
         </ul>
       </div>
     </div>
-    <p class="skills-note reveal"><i aria-hidden="true"></i><span lang="mn">Хамгийн сайн эзэмшсэн</span><span lang="en">Strongest</span></p>
   </section>
 
   <!-- ═════════ CONTACT ═════════ -->
