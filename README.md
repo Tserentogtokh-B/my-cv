@@ -1,6 +1,6 @@
 # Батбаяр Цэрэнтогтох — Portfolio · CV
 
-**Сайт:** https://tserentogtokh-b.github.io/my-cv/ · **English:** https://tserentogtokh-b.github.io/my-cv/?lang=en
+**Сайт:** https://tserentogtokh.dev/ · **English:** https://tserentogtokh.dev/?lang=en
 
 Backend хөгжүүлэгч, МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. Энэ репо нь миний portfolio болон CV-ийн эх код.
 
