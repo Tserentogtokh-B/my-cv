@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="mn" data-lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Батбаяр Цэрэнтогтох — Backend хөгжүүлэгч · Portfolio</title>
+  <meta name="description" content="Батбаяр Цэрэнтогтох — Backend хөгжүүлэгч, МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. Backend, машин сургалт, computer vision төслүүд. Tserentogtokh Batbayar — Backend developer, ML and computer vision projects." />
+  <meta name="author" content="Batbayar Tserentogtokh" />
+  <meta name="theme-color" content="#f5f2ec" />
+  <link rel="canonical" href="https://tserentogtokh-b.github.io/my-cv/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Tserentogtokh Batbayar — Backend Developer · Portfolio" />
+  <meta property="og:description" content="Backend developer and final-year Computer Science student at the National University of Mongolia. Backend, machine learning and computer vision projects." />
+  <meta property="og:url" content="https://tserentogtokh-b.github.io/my-cv/" />
+  <meta property="og:image" content="https://tserentogtokh-b.github.io/my-cv/assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>
+    // Pick the language before the page paints: ?lang=en|mn, then the saved choice, then Mongolian.
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'mn') ? q : (saved === 'en' ? 'en' : 'mn');
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- All three families include the cyrillic-ext subset, so Mongolian Ү ү Ө ө render in the right font. -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Tserentogtokh Batbayar",
+    "alternateName": "Батбаяр Цэрэнтогтох",
+    "url": "https://tserentogtokh-b.github.io/my-cv/",
+    "image": "https://tserentogtokh-b.github.io/my-cv/assets/avatar.jpg",
+    "email": "mailto:tserentogtoh1119@gmail.com",
+    "jobTitle": "Backend Developer",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "National University of Mongolia" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Ulaanbaatar", "addressCountry": "MN" },
+    "sameAs": ["https://github.com/Tserentogtokh-B"],
+    "knowsAbout": ["Backend development", "Django", "PostgreSQL", "PostGIS", "Machine Learning", "Remote sensing", "Computer Vision", "Algorithms", "C++", "JavaScript", "Python"]
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #f5f2ec;
+      --paper:   #fdfbf7;
+      --ink:     #1a1714;
+      --ink2:    #4a443d;
+      --ink3:    #736a61;
+      --accent:  #c84b2f;
+      --accent-t:#a93d22;   /* accent for small text: passes 4.5:1 on --bg */
+      --accent2: #e8884a;
+      --green:   #2d6a4f;
+      --line:    #e2ddd5;
+      --serif:   'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans:    'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono:    'JetBrains Mono', ui-monospace, Consolas, monospace;
+      --r:       12px;
+      --wrap:    1080px;
+    }
+
+    /* Language switch: every translatable piece exists twice, marked lang="mn" / lang="en". */
+    html[data-lang="mn"] body [lang="en"],
+    html[data-lang="en"] body [lang="mn"] { display: none !important; }
+
+    html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: 80px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    ::selection { background: rgba(200,75,47,.18); }
+
+    .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+
+    .skip {
+      position: absolute; left: 1rem; top: -3rem; z-index: 200;
+      background: var(--ink); color: var(--paper); padding: .5rem .9rem; border-radius: 8px;
+      text-decoration: none; font-size: .85rem;
+    }
+    .skip:focus { top: 1rem; }
+
+    .print-only { display: none; }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(245,242,236,.82);
+      backdrop-filter: saturate(140%) blur(10px);
+      -webkit-backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .25s, background .25s;
+    }
+    .nav.scrolled { border-bottom-color: var(--line); background: rgba(245,242,236,.94); }
+    .nav-in { display: flex; align-items: center; gap: 1.5rem; height: 64px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: .6rem;
+      text-decoration: none; font-weight: 600; font-size: .95rem; letter-spacing: -.01em;
+    }
+    .brand-mark {
+      display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--ink); color: var(--paper);
+      font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .02em;
+    }
+    .nav-links { display: flex; gap: 1.6rem; margin-left: auto; }
+    .nav-links a {
+      text-decoration: none; font-size: .88rem; color: var(--ink2);
+      position: relative; padding: .25rem 0;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-actions { display: flex; align-items: center; gap: .5rem; }
+
+    .lang-btn {
+      font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .04em;
+      color: var(--ink2); background: transparent; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 99px; padding: .35rem .75rem;
+      transition: border-color .2s, color .2s;
+    }
+    .lang-btn:hover { border-color: var(--ink2); color: var(--ink); }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      font-family: var(--sans); font-size: .9rem; font-weight: 600; line-height: 1;
+      text-decoration: none; cursor: pointer;
+      padding: .85rem 1.25rem; border-radius: 99px;
+      border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper);
+      transition: transform .2s, background .2s, color .2s, border-color .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(26,23,20,.16); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--ink); box-shadow: none; }
+    .btn-sm { font-size: .8rem; padding: .55rem .95rem; }
+    .btn svg { width: 1.05em; height: 1.05em; flex-shrink: 0; }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3rem;
+      padding: 4.5rem 0 3rem;
+    }
+    .eyebrow {
+      font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent-t); margin-bottom: 1.1rem;
+    }
+    h1 {
+      font-family: var(--serif); font-weight: 500;
+      font-size: clamp(3rem, 7.2vw, 5.4rem); line-height: .98; letter-spacing: -.015em;
+      margin-bottom: 1.4rem;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    h1 .line { display: block; }
+    .lead { font-size: clamp(1.05rem, 1.8vw, 1.2rem); color: var(--ink2); max-width: 44ch; margin-bottom: 1.4rem; }
+    .lead strong { color: var(--ink); font-weight: 600; }
+    .status {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-size: .85rem; font-weight: 500; color: var(--green);
+      background: rgba(45,106,79,.08); border: 1px solid rgba(45,106,79,.22);
+      padding: .4rem .85rem; border-radius: 99px; margin-bottom: 1.8rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #3a9b6f; position: relative; flex-shrink: 0; }
+    .dot::after {
+      content: ''; position: absolute; inset: -4px; border-radius: 50%;
+      border: 2px solid #3a9b6f; opacity: 0; animation: ping 2.4s ease-out infinite;
+    }
+    @keyframes ping { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+    .cta { display: flex; flex-wrap: wrap; gap: .65rem; }
+
+    .hero-photo { position: relative; width: clamp(190px, 24vw, 280px); }
+    .hero-photo::before {
+      content: ''; position: absolute; inset: 14px -14px -14px 14px;
+      border: 1.5px solid var(--accent2); border-radius: 50% 50% 50% 50% / 46% 46% 54% 54%;
+    }
+    .hero-photo img {
+      position: relative; width: 100%; aspect-ratio: 1; object-fit: cover;
+      border-radius: 50% 50% 50% 50% / 46% 46% 54% 54%;
+      box-shadow: 0 20px 50px rgba(26,23,20,.18);
+    }
+
+    /* ── FACTS ── */
+    .facts {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .fact { padding: 1.4rem 1.2rem; }
+    .fact + .fact { border-left: 1px solid var(--line); }
+    .fact-num { font-family: var(--serif); font-size: 2.3rem; font-weight: 600; line-height: 1; margin-bottom: .35rem; }
+    .fact-num small { font-size: 1.1rem; color: var(--ink3); font-weight: 500; }
+    .fact-lbl { font-size: .82rem; color: var(--ink3); line-height: 1.4; }
+
+    /* ── SECTIONS ── */
+    .sec { padding: 5rem 0 0; }
+    .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.2rem; }
+    .sec-num { font-family: var(--mono); font-size: .8rem; color: var(--accent-t); }
+    h2 {
+      font-family: var(--serif); font-weight: 500;
+      font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.05; letter-spacing: -.01em;
+    }
+    .sec-head::after { content: ''; flex: 1; height: 1px; background: var(--line); align-self: center; }
+    .sec-sub { color: var(--ink3); margin: -1.4rem 0 2rem; font-size: .95rem; }
+    .col-title {
+      font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink3); margin-bottom: 1rem;
+    }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); }
+
+    /* ── ABOUT ── */
+    .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { font-size: 1.06rem; color: var(--ink2); line-height: 1.8; }
+    .about-text p + p { margin-top: 1rem; }
+    .about-text strong { color: var(--ink); font-weight: 600; }
+    .info { padding: 1.3rem 1.5rem; }
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      padding: .55rem 0; font-size: .9rem;
+    }
+    .info-list li + li { border-top: 1px solid var(--line); }
+    .info-list .k { color: var(--ink3); white-space: nowrap; }
+    .info-list .v { color: var(--ink); font-weight: 500; text-align: right; }
+    .info-list .v a { text-decoration: none; }
+    .info-list .v a:hover { color: var(--accent); }
+    .info-list .v.g { color: var(--green); }
+
+    /* ── EXPERIENCE ── */
+    .job {
+      display: grid; grid-template-columns: 230px 1fr; gap: 2.2rem;
+      padding: 2rem 2.2rem; border-radius: 16px; position: relative; overflow: hidden;
+    }
+    .job::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(var(--accent), var(--accent2)); }
+    .job-logo {
+      width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 1rem;
+      background: var(--ink); color: var(--paper); font-family: var(--mono); font-weight: 500; font-size: .9rem;
+    }
+    .job-co { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+    .job-meta { font-family: var(--mono); font-size: .76rem; color: var(--ink3); margin-top: .35rem; line-height: 1.7; }
+    .job-role { font-size: 1.3rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: .2rem; }
+    .job-role-sub { font-size: .9rem; color: var(--ink3); margin-bottom: 1rem; }
+    .bullets { list-style: none; display: grid; gap: .5rem; margin-bottom: 1.2rem; }
+    .bullets li { position: relative; padding-left: 1.15rem; font-size: .95rem; color: var(--ink2); line-height: 1.55; }
+    .bullets li::before {
+      content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent2);
+    }
+    .bullets li strong { color: var(--ink); font-weight: 600; }
+    .sub-role {
+      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline;
+      padding: .85rem 1rem; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); margin-bottom: 1.2rem;
+    }
+    .sub-role b { font-weight: 600; }
+    .sub-role > span { font-family: var(--mono); font-size: .75rem; color: var(--ink3); }
+    .role-row {
+      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center;
+      padding: 1.1rem 1.4rem; margin-top: 1rem;
+    }
+    .role-row .t { font-weight: 600; }
+    .role-row .s { color: var(--ink2); font-size: .92rem; }
+    .role-row .d { font-family: var(--mono); font-size: .76rem; color: var(--ink3); }
+
+    /* ── PROJECTS ── */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .proj {
+      display: flex; flex-direction: column;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .proj:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(26,23,20,.10); border-color: #d5cdc1; }
+    .proj-media {
+      display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+      background: #e9e3d9; border-bottom: 1px solid var(--line);
+    }
+    .proj-media img, .proj-media svg { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s; }
+    .proj:hover .proj-media img { transform: scale(1.035); }
+    .proj-body { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.5rem 1.5rem; }
+    .proj-kicker {
+      font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--accent-t); margin-bottom: .5rem;
+    }
+    .proj h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; margin-bottom: .55rem; }
+    .proj h3 .alt { color: var(--ink3); font-weight: 400; }
+    .proj-desc { color: var(--ink2); font-size: .94rem; margin-bottom: .9rem; }
+    .proj .bullets { gap: .4rem; margin-bottom: 1.1rem; }
+    .proj .bullets li { font-size: .88rem; line-height: 1.5; }
+    .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .proj .chips { margin-top: auto; }
+    .chips li {
+      font-family: var(--mono); font-size: .72rem; color: var(--ink2);
+      background: var(--bg); border: 1px solid var(--line); padding: .22rem .6rem; border-radius: 6px;
+    }
+    .proj-links { display: flex; gap: 1rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+    .proj-links a {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .86rem; font-weight: 600; text-decoration: none; color: var(--ink);
+    }
+    .proj-links a:hover { color: var(--accent); }
+    .proj-links svg { width: 1rem; height: 1rem; }
+    .proj-url { display: none; }
+
+    .proj-feature { grid-column: 1 / -1; flex-direction: row; }
+    .proj-feature .proj-media { flex: 1.25; aspect-ratio: auto; min-height: 340px; border-bottom: none; border-right: 1px solid var(--line); }
+    .proj-feature .proj-body { flex: 1; padding: 2rem 2rem 1.8rem; }
+    .proj-feature h3 { font-size: 1.5rem; }
+    .proj-feature.rev { flex-direction: row-reverse; }
+    .proj-feature.rev .proj-media { border-right: none; border-left: 1px solid var(--line); }
+    .proj-flag .proj-media { flex: 1.5; min-height: 420px; }
+    .proj-flag .proj-media img { object-position: left top; }
+    .proj-badge {
+      display: inline-block; margin-left: .5rem; vertical-align: middle;
+      font-family: var(--mono); font-size: .62rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+      padding: .15rem .5rem; border-radius: 4px; color: var(--paper); background: var(--accent);
+    }
+    .proj-links .live { color: var(--green); }
+    .proj-links .live .dot { margin-right: .15rem; }
+    .proj-links .muted { font-size: .82rem; font-weight: 400; color: var(--ink3); display: inline-flex; align-items: center; gap: .35rem; }
+
+    .more-link { display: flex; justify-content: center; margin-top: 2rem; }
+
+    /* ── AWARDS / EDUCATION ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+    .timeline { list-style: none; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 5px; top: .6rem; bottom: .6rem; width: 1.5px; background: var(--line); }
+    .timeline li { position: relative; padding: 0 0 1.35rem 2rem; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: ''; position: absolute; left: 0; top: .45rem; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--paper); border: 2.5px solid var(--accent);
+    }
+    .timeline li.sch::before { border-color: var(--green); }
+    .t-date { font-family: var(--mono); font-size: .75rem; color: var(--ink3); }
+    .t-title { font-size: 1.02rem; font-weight: 600; line-height: 1.35; margin: .1rem 0 0; }
+    .t-badge {
+      display: inline-block; margin-left: .4rem; vertical-align: middle;
+      font-family: var(--mono); font-size: .64rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase;
+      padding: .12rem .45rem; border-radius: 4px;
+      color: var(--accent-t); background: rgba(200,75,47,.07); border: 1px solid rgba(200,75,47,.22);
+    }
+    .sch .t-badge { color: var(--green); background: rgba(45,106,79,.08); border-color: rgba(45,106,79,.22); }
+
+    .edu-card { padding: 1.4rem 1.5rem; position: relative; overflow: hidden; margin-bottom: 1.8rem; }
+    .edu-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(var(--accent), var(--accent2)); }
+    .edu-school { font-size: 1.08rem; font-weight: 600; line-height: 1.35; margin-bottom: .25rem; }
+    .edu-prog { font-size: .92rem; color: var(--ink2); margin-bottom: 1rem; }
+    .edu-note { font-size: .86rem; color: var(--ink3); margin-top: .9rem; padding-top: .9rem; border-top: 1px dashed var(--line); }
+    .edu-note b { color: var(--ink); font-weight: 600; }
+    .pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .pill {
+      font-family: var(--mono); font-size: .72rem; padding: .22rem .6rem; border-radius: 5px;
+      background: var(--bg); border: 1px solid var(--line); color: var(--ink2);
+    }
+    .pill.g { background: rgba(45,106,79,.08); border-color: rgba(45,106,79,.25); color: var(--green); font-weight: 500; }
+
+    .certs { list-style: none; display: grid; gap: .6rem; }
+    .certs li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.1rem; }
+    .certs .t { font-weight: 600; font-size: .95rem; line-height: 1.35; }
+    .certs .s { font-size: .84rem; color: var(--ink3); }
+    .certs .d { font-family: var(--mono); font-size: .72rem; color: var(--ink3); white-space: nowrap; text-align: right; }
+    .certs .live { color: var(--green); }
+
+    /* ── SKILLS ── */
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .skill-group { padding: 1.3rem 1.4rem; }
+    .skill-group.wide { grid-column: span 2; }
+    .skill-group h3 { font-size: .95rem; font-weight: 600; margin-bottom: .8rem; display: flex; align-items: center; gap: .5rem; }
+    .skill-group h3 span.ic { color: var(--accent); font-family: var(--mono); font-size: .8rem; }
+    .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tags li {
+      font-size: .82rem; color: var(--ink2);
+      background: var(--bg); border: 1px solid var(--line); padding: .28rem .65rem; border-radius: 7px;
+    }
+    .tags li.strong { color: var(--ink); border-color: rgba(200,75,47,.35); background: rgba(200,75,47,.06); font-weight: 500; }
+    .skills-note { margin-top: 1rem; font-size: .82rem; color: var(--ink3); display: flex; align-items: center; gap: .5rem; }
+    .skills-note i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(200,75,47,.35); background: rgba(200,75,47,.06); }
+    .lang-list { list-style: none; }
+    .lang-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem 0; font-size: .9rem; }
+    .lang-list li + li { border-top: 1px solid var(--line); }
+    .lang-lvl { font-family: var(--mono); font-size: .72rem; color: var(--paper); background: var(--accent); padding: .15rem .5rem; border-radius: 4px; white-space: nowrap; }
+    .lang-lvl.native { background: var(--green); }
+
+    /* ── CONTACT ── */
+    .contact {
+      margin-top: 6rem; background: var(--ink); color: var(--paper);
+      border-radius: 24px; padding: clamp(2.2rem, 5vw, 4rem); position: relative; overflow: hidden;
+    }
+    .contact::after {
+      content: ''; position: absolute; right: -120px; top: -120px; width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,136,74,.35), transparent 65%);
+      pointer-events: none;
+    }
+    .contact .eyebrow { color: var(--accent2); }
+    .contact h2 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); margin-bottom: 1rem; }
+    .contact h2 em { color: var(--accent2); }
+    .contact p { color: #cfc8bf; max-width: 46ch; margin-bottom: 2rem; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: .7rem; position: relative; z-index: 1; }
+    .contact .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+    .contact .btn-ghost { background: transparent; color: var(--paper); border-color: rgba(253,251,247,.28); }
+    .contact .btn-ghost:hover { border-color: var(--paper); }
+    .copy-done { display: none; }
+    .copied .copy-default { display: none; }
+    .copied .copy-done { display: inline; }
+
+    footer { padding: 2.5rem 0 3rem; color: var(--ink3); font-size: .82rem; }
+    .foot-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    footer a { color: var(--ink2); }
+
+    /* ── REVEAL (only when JS runs, so the page is never blank without it) ── */
+    .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .dot::after { animation: none; }
+      .proj, .btn, .proj-media img { transition: none; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-actions { margin-left: auto; }
+      .about, .two-col { grid-template-columns: 1fr; gap: 2rem; }
+      .job { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.6rem 1.5rem; }
+      .skills { grid-template-columns: 1fr 1fr; }
+      .skill-group.wide { grid-column: auto; }
+      .proj-feature { flex-direction: column; }
+      .proj-feature .proj-media { aspect-ratio: 16 / 9; min-height: 0; border-right: none; border-bottom: 1px solid var(--line); }
+      .proj-feature .proj-body { padding: 1.4rem 1.5rem 1.5rem; }
+      .proj-feature.rev { flex-direction: column; }
+      .proj-feature.rev .proj-media { border-left: none; }
+      .proj-flag .proj-media { min-height: 0; }
+    }
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; padding-top: 2.5rem; gap: 2rem; }
+      .hero-photo { order: -1; width: 150px; }
+      .hero-photo::before { inset: 8px -8px -8px 8px; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .fact:nth-child(3) { border-left: none; }
+      .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .projects, .skills { grid-template-columns: 1fr; }
+      .sec { padding-top: 3.8rem; }
+      .brand-name { display: none; }
+      .cta .btn { flex: 1 1 auto; }
+      .certs li { flex-direction: column; align-items: flex-start; gap: .3rem; }
+      .certs .d { text-align: left; }
+    }
+
+    /* ── PRINT: the same page prints as a clean A4 CV ── */
+    @media print {
+      @page { size: A4; margin: 11mm 12mm; }
+      html { font-size: 10px; scroll-padding-top: 0; }
+      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .wrap { width: 100%; }
+      .nav, .skip, .cta, .facts, .proj-media, .proj-links, .more-link, .contact, .sec-sub, .skills-note, footer { display: none !important; }
+      .print-only { display: block; }
+      .js .reveal { opacity: 1 !important; transform: none !important; }
+      .card, .proj, .job { box-shadow: none; }
+
+      .hero { padding: 0 0 1.1rem; gap: 1.5rem; border-bottom: 1.5px solid var(--line); }
+      .hero-photo { width: 96px; }
+      .hero-photo::before { display: none; }
+      .hero-photo img { box-shadow: none; border-radius: 50%; }
+      h1 { font-size: 3.3rem; margin-bottom: .5rem; }
+      h1 .line { display: inline; }
+      .eyebrow { margin-bottom: .45rem; }
+      .lead { max-width: none; margin-bottom: .55rem; font-size: 1.08rem; }
+      .status { margin-bottom: .6rem; padding: .2rem .7rem; }
+      .dot::after { display: none; }
+      .print-contacts { font-family: var(--mono); font-size: .9rem; color: var(--ink2); line-height: 1.7; }
+
+      .sec { padding-top: 1.4rem; }
+      .sec-head { margin-bottom: .8rem; }
+      h2 { font-size: 1.9rem; }
+      .about { grid-template-columns: 1.5fr 1fr; gap: 1.4rem; }
+      .about-text p { font-size: .98rem; line-height: 1.6; }
+      .info { padding: .6rem 1rem; }
+      .info-list li { padding: .3rem 0; font-size: .88rem; }
+
+      .job { padding: 1rem 1.2rem; gap: 1.2rem; grid-template-columns: 170px 1fr; break-inside: avoid; }
+      .job-logo { display: none; }
+      .job-role { font-size: 1.15rem; }
+      .bullets li { font-size: .9rem; }
+      .bullets { gap: .25rem; margin-bottom: .7rem; }
+      .sub-role { padding: .5rem .8rem; margin-bottom: .7rem; }
+      .role-row { padding: .6rem 1rem; margin-top: .6rem; }
+
+      .projects { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+      .proj, .proj-feature, .proj-feature.rev { flex-direction: column; border-radius: 8px; grid-column: auto; break-inside: avoid; }
+      .proj-badge { padding: .05rem .35rem; }
+      .proj:hover { transform: none; }
+      .proj-body, .proj-feature .proj-body { padding: .8rem .95rem; }
+      .proj h3, .proj-feature h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+      .proj-desc { font-size: .9rem; margin-bottom: .45rem; }
+      .proj .bullets { margin-bottom: .5rem; gap: .2rem; }
+      .proj .bullets li { font-size: .86rem; }
+      .proj-url { display: block; font-family: var(--mono); font-size: .76rem; color: var(--ink3); margin-top: .45rem; }
+
+      .two-col { grid-template-columns: 1fr 1.1fr; gap: 1.6rem; }
+      .timeline li { padding-bottom: .55rem; break-inside: avoid; }
+      .edu-card { padding: .8rem 1rem; margin-bottom: 1rem; break-inside: avoid; }
+      .certs { gap: .35rem; }
+      .certs li { padding: .4rem .8rem; break-inside: avoid; }
+      .col-title { margin-bottom: .6rem; }
+      /* MFIS: full width, bullets in two columns */
+      .proj-flag { grid-column: 1 / -1 !important; }
+      .proj-flag .bullets { display: block; columns: 2; column-gap: 1.6rem; }
+      .proj-flag .bullets li { break-inside: avoid; margin-bottom: .25rem; }
+
+      /* Skills print as a compact list: "Group — a · b · c" */
+      .skills { display: block; }
+      .skill-group {
+        display: flex; gap: .8rem; align-items: baseline; padding: .32rem 0;
+        border: none; border-bottom: 1px solid var(--line); border-radius: 0; background: none; break-inside: avoid;
+      }
+      .skill-group h3 { flex: 0 0 13.5rem; margin: 0; font-size: .9rem; }
+      .skill-group h3 span.ic { display: none; }
+      .tags { gap: 0; }
+      .tags li { border: none; background: none; padding: 0; font-size: .88rem; border-radius: 0; }
+      .tags li + li::before { content: '·'; margin: 0 .45rem; color: var(--ink3); font-weight: 400; }
+      .tags li.strong { background: none; color: var(--ink); font-weight: 600; }
+      .lang-list { display: flex; gap: 1.2rem; }
+      .lang-list li { padding: 0; font-size: .88rem; gap: .45rem; }
+      .lang-list li + li { border-top: none; }
+      .lang-lvl { font-size: .72rem; padding: .05rem .4rem; }
+      .sec-head { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="mn">Үндсэн агуулга руу шилжих</span><span lang="en">Skip to content</span></a>
+
+<!-- ═════════ NAV ═════════ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Top">
+      <span class="brand-mark"><span lang="mn">БЦ</span><span lang="en">TB</span></span>
+      <span class="brand-name"><span lang="mn">Б. Цэрэнтогтох</span><span lang="en">Tserentogtokh B.</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#experience"><span lang="mn">Туршлага</span><span lang="en">Experience</span></a>
+      <a href="#projects"><span lang="mn">Төслүүд</span><span lang="en">Projects</span></a>
+      <a href="#skills"><span lang="mn">Ур чадвар</span><span lang="en">Skills</span></a>
+      <a href="#contact"><span lang="mn">Холбоо барих</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English">
+        <span lang="mn">EN</span><span lang="en">МН</span>
+      </button>
+      <a class="btn btn-sm" data-cv href="cv-mn.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+        CV
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ═════════ HERO ═════════ -->
+  <section class="hero wrap" id="top">
+    <div class="hero-text">
+      <p class="eyebrow">
+        <span lang="mn">Backend хөгжүүлэгч · Машин сургалт</span>
+        <span lang="en">Backend Developer · Machine Learning</span>
+      </p>
+      <h1>
+        <span lang="mn"><span class="line"><em>Батбаяр</em></span> <span class="line">Цэрэнтогтох</span></span>
+        <span lang="en"><span class="line">Tserentogtokh</span> <span class="line"><em>Batbayar</em></span></span>
+      </h1>
+      <p class="lead">
+        <span lang="mn"><strong>Rookie Systems</strong>-д backend, fullstack болон машин сургалтын чиглэлээр ажилласан, МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. Сүүлд хиймэл дагуулын зураг, машин сургалтаар Монголын ойн мэдээллийн систем <strong>MFIS</strong>-ийг бүтээж, Azure дээр ажиллуулж байна.</span>
+        <span lang="en">Final-year Computer Science student at NUM with hands-on backend, full-stack and machine-learning work at <strong>Rookie Systems</strong>. Most recently I built <strong>MFIS</strong>, a satellite-and-ML forest intelligence system for Mongolia, now live on Azure.</span>
+      </p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>
+        <span lang="mn">Бүтэн цагаар ажиллах боломжтой</span>
+        <span lang="en">Available for full-time work</span>
+      </p>
+      <div class="cta">
+        <a class="btn btn-accent" href="#projects">
+          <span lang="mn">Төслүүдийг үзэх</span><span lang="en">See my projects</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="mailto:tserentogtoh1119@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span lang="mn">Имэйл бичих</span><span lang="en">Email me</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Tserentogtokh-B" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <p class="print-only print-contacts">
+        +976 8623 0993 · +976 8086 4846 · tserentogtoh1119@gmail.com<br />
+        github.com/Tserentogtokh-B · tserentogtokh-b.github.io/my-cv · <span lang="mn">Баянгол дүүрэг, Улаанбаатар</span><span lang="en">Bayangol District, Ulaanbaatar</span>
+      </p>
+    </div>
+    <figure class="hero-photo">
+      <img src="assets/avatar.jpg" width="480" height="480" alt="Батбаяр Цэрэнтогтох / Tserentogtokh Batbayar" fetchpriority="high" />
+    </figure>
+  </section>
+
+  <div class="facts wrap reveal">
+    <div class="fact">
+      <div class="fact-num">3<small> <span lang="mn">сар</span><span lang="en">mo</span></small></div>
+      <div class="fact-lbl"><span lang="mn">Rookie Systems-д backend / ML</span><span lang="en">Backend &amp; ML at Rookie Systems</span></div>
+    </div>
+    <div class="fact">
+      <div class="fact-num">3.6<small>/4.0</small></div>
+      <div class="fact-lbl"><span lang="mn">Голч дүн (GPA), МУИС</span><span lang="en">GPA at NUM</span></div>
+    </div>
+    <div class="fact">
+      <div class="fact-num">3</div>
+      <div class="fact-lbl"><span lang="mn">Тэтгэлэг — Голомт банк, Teso, MCS</span><span lang="en">Scholarships — Golomt Bank, Teso, MCS</span></div>
+    </div>
+    <div class="fact">
+      <div class="fact-num">6</div>
+      <div class="fact-lbl"><span lang="mn">AI, ML, computer vision төсөл</span><span lang="en">AI, ML &amp; computer vision projects</span></div>
+    </div>
+  </div>
+
+  <!-- ═════════ ABOUT ═════════ -->
+  <section class="sec wrap" id="about">
+    <header class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2><span lang="mn">Миний тухай</span><span lang="en">About me</span></h2>
+    </header>
+    <div class="about">
+      <div class="about-text reveal">
+        <p lang="mn">
+          Би <strong>компьютерын ухааны</strong> чиглэлээр суралцаж буй, <strong>бүтэн цагаар ажиллах боломжтой</strong> 4-р түвшний оюутан.
+          Ирэх хавар төгсөх бөгөөд бакалаврын судалгааны ажлаас өөр хичээлгүй. Rookie Systems-д backend хөгжүүлэгчээр ажиллаж,
+          веб систем, eKYC өгөгдөл, машин сургалтын загвар дээр ажилласан бөгөөд 3 хүнтэй баг удирдсан. Хамгийн том төсөл маань
+          <strong>MFIS</strong> — хиймэл дагуулын өгөгдөл, машин сургалт, Django, Next.js-ээр бүтээсэн ойн мэдээллийн систем.
+        </p>
+        <p lang="mn">
+          Мэргэжлийн хүрээнд <strong>машин сургалт</strong>, алгоритмын бодлого бодох сонирхолтой; шинэ зүйл сурах, асуудал шийдвэрлэх дуртай.
+          Багаар ажиллах чадвартай, харилцааны соёлтой. Бодит төслүүд дээр ажиллаж илүү их зүйл суралцах, найрсаг хамт олонтой болж,
+          хамтдаа өсөн дэвжих хүсэл эрмэлзэлтэй.
+        </p>
+        <p lang="en">
+          I'm a final-year <strong>Computer Science</strong> student, <strong>available for full-time work</strong>. I graduate next spring
+          and only my bachelor's thesis remains. At Rookie Systems I worked as a backend developer on a customer-facing web system,
+          eKYC data and machine-learning models, and led a team of three. My biggest project is <strong>MFIS</strong>, a forest
+          intelligence system built with satellite data, machine learning, Django and Next.js.
+        </p>
+        <p lang="en">
+          I'm most interested in <strong>machine learning</strong> and algorithmic problem solving, and I enjoy learning new things and
+          solving hard problems. I work well in a team and communicate clearly. I want to keep growing on real products alongside
+          a friendly, experienced team.
+        </p>
+      </div>
+      <aside class="card info reveal">
+        <h3 class="col-title"><span lang="mn">Ерөнхий мэдээлэл</span><span lang="en">Quick facts</span></h3>
+        <ul class="info-list">
+          <li><span class="k"><span lang="mn">Албан тушаал</span><span lang="en">Role</span></span><span class="v"><span lang="mn">Backend хөгжүүлэгч</span><span lang="en">Backend developer</span></span></li>
+          <li><span class="k"><span lang="mn">Ажиллах боломж</span><span lang="en">Availability</span></span><span class="v g"><span lang="mn">Бүтэн цаг</span><span lang="en">Full-time</span></span></li>
+          <li><span class="k"><span lang="mn">Төгсөлт</span><span lang="en">Graduation</span></span><span class="v"><span lang="mn">2027 оны хавар</span><span lang="en">Spring 2027</span></span></li>
+          <li><span class="k"><span lang="mn">Байршил</span><span lang="en">Location</span></span><span class="v"><span lang="mn">Баянгол дүүрэг, УБ</span><span lang="en">Bayangol, Ulaanbaatar</span></span></li>
+          <li><span class="k"><span lang="mn">Утас</span><span lang="en">Phone</span></span><span class="v"><a href="tel:+97686230993">8623 0993</a> · <a href="tel:+97680864846">8086 4846</a></span></li>
+          <li><span class="k"><span lang="mn">Жолооны үнэмлэх</span><span lang="en">Driving licence</span></span><span class="v"><span lang="mn">B ангилал</span><span lang="en">Category B</span></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═════════ EXPERIENCE ═════════ -->
+  <section class="sec wrap" id="experience">
+    <header class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2><span lang="mn">Ажлын туршлага</span><span lang="en">Work experience</span></h2>
+    </header>
+
+    <article class="card job reveal">
+      <div class="job-side">
+        <div class="job-logo" aria-hidden="true">RS</div>
+        <div class="job-co">Rookie Systems LLC</div>
+        <div class="job-meta">
+          2026.06 – 2026.09<br />
+          <span lang="mn">3 сар · Улаанбаатар</span><span lang="en">3 months · Ulaanbaatar</span>
+        </div>
+      </div>
+      <div class="job-main">
+        <h3 class="job-role"><span lang="mn">Backend хөгжүүлэгч</span><span lang="en">Backend Developer</span></h3>
+        <p class="job-role-sub"><span lang="mn">Fullstack хөгжүүлэлт · Машин сургалтын инженерчлэл</span><span lang="en">Full-stack development · Machine-learning engineering</span></p>
+        <ul class="bullets">
+          <li><span lang="mn">Байгууллагын хэрэглэгчидтэй харилцах <strong>веб систем</strong> дээр fullstack хөгжүүлэгчийн үүрэг гүйцэтгэсэн</span><span lang="en">Worked as a full-stack developer on the company's customer-facing <strong>web system</strong></span></li>
+          <li><span lang="mn"><strong>eKYC</strong> (цахимаар таньж баталгаажуулах) систем дээр өгөгдөл бэлтгэх, цэвэрлэх ажил хийсэн</span><span lang="en">Prepared and cleaned data for an <strong>eKYC</strong> identity-verification system</span></li>
+          <li><span lang="mn">Бусад төсөлд өгөгдөл бэлтгэж, <strong>машин сургалтын загвар</strong> сургасан</span><span lang="en">Built datasets and trained <strong>machine-learning models</strong> for other projects</span></li>
+          <li><span lang="mn"><strong>3 хүнтэй баг</strong> удирдсан</span><span lang="en">Led a <strong>team of 3</strong></span></li>
+        </ul>
+        <div class="sub-role">
+          <b><span lang="mn">AI инженер — дадлага</span><span lang="en">AI Engineer — internship</span></b>
+          <span>2026.06.01 – 2026.07.01</span>
+        </div>
+        <ul class="chips"><li>Backend</li><li>Fullstack</li><li>eKYC</li><li><span lang="mn">Өгөгдөл бэлтгэл</span><span lang="en">Data preparation</span></li><li>Machine Learning</li><li><span lang="mn">Багийн удирдлага</span><span lang="en">Team lead</span></li></ul>
+      </div>
+    </article>
+
+    <div class="card role-row reveal">
+      <div>
+        <div class="t"><span lang="mn">Хиймэл Оюун Ухааны Улсын Олимпиад</span><span lang="en">National Artificial Intelligence Olympiad (Mongolia)</span></div>
+        <div class="s"><span lang="mn">Зөвлөх багш</span><span lang="en">Mentor — advised competing students</span></div>
+      </div>
+      <div class="d">2025</div>
+    </div>
+  </section>
+
+  <!-- ═════════ PROJECTS ═════════ -->
+  <section class="sec wrap" id="projects">
+    <header class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2><span lang="mn">Сонгосон төслүүд</span><span lang="en">Selected projects</span></h2>
+    </header>
+    <p class="sec-sub reveal">
+      <span lang="mn">MFIS шууд ажиллаж байгаа; бусад нь GitHub дээр эх кодтойгоо нээлттэй.</span>
+      <span lang="en">MFIS is live online; the rest are open source on GitHub.</span>
+    </p>
+
+    <div class="projects">
+
+      <article class="proj proj-feature proj-flag reveal">
+        <a class="proj-media" href="https://4-194-28-157.sslip.io/mn" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/projects/mfis.webp" width="1200" height="717" loading="lazy" alt="" />
+        </a>
+        <div class="proj-body">
+          <p class="proj-kicker">Full-stack · Geospatial ML</p>
+          <h3>MFIS<span class="proj-badge"><span lang="mn">Гол төсөл</span><span lang="en">Flagship</span></span></h3>
+          <p class="proj-desc">
+            <span lang="mn"><b>Монголын ойн мэдээллийн систем.</b> Хиймэл дагуулын зураг, ГМС, машин сургалтаар ойн нөөц, өөрчлөлт, түймрийн эрсдлийг шинжилж, шийдвэр гаргалтыг дэмжих геоорон зайн самбар (FOREST200 хичээлийн төсөл).</span>
+            <span lang="en"><b>Mongolian Forest Intelligence System.</b> A geospatial decision-support dashboard that tracks forest cover, change and fire risk from satellite imagery, GIS and machine learning (FOREST200 course project).</span>
+          </p>
+          <ul class="bullets">
+            <li><span lang="mn">Ой/ой бус зураглал — Random Forest, 10 км блок CV; 659 лавлах цэгээр шалгасан нарийвчлал <strong>92.1%</strong></span><span lang="en">Forest/non-forest map — Random Forest with 10 km spatial block CV; <strong>92.1%</strong> accuracy on 659 reference points</span></li>
+            <li><span lang="mn">Түймрийн эрсдэл (XGBoost), биомасс (GEDI + Sentinel-2), өөрчлөлт илрүүлэлт (dNBR, LandTrendr)</span><span lang="en">Fire-risk (XGBoost), biomass (GEDI + Sentinel-2) and change-detection (dNBR, LandTrendr) modules</span></li>
+            <li><span lang="mn">NASA FIRMS-ийн галын мэдээ 15 мин тутам, өдөр бүр түймрийн аюулын индекс (FWI), бүх аймаг, сумын статистик, PDF тайлан</span><span lang="en">Live NASA FIRMS fire detections every 15 min, a daily Fire Weather Index, stats for every aimag and soum, PDF reports</span></li>
+            <li><span lang="mn">Django REST + PostGIS API, Next.js + MapLibre самбар, Celery, 8 Docker үйлчилгээ, CI (pytest, mypy, vitest, Playwright)</span><span lang="en">Django REST + PostGIS API, Next.js + MapLibre front end, Celery, 8 Docker services, CI with pytest, mypy, vitest and Playwright</span></li>
+          </ul>
+          <ul class="chips"><li>Python</li><li>Django</li><li>PostGIS</li><li>Celery</li><li>Next.js</li><li>TypeScript</li><li>MapLibre</li><li>Earth Engine</li><li>XGBoost</li><li>Docker</li><li>Azure</li></ul>
+          <div class="proj-links">
+            <a class="live" href="https://4-194-28-157.sslip.io/mn" target="_blank" rel="noopener">
+              <span class="dot" aria-hidden="true"></span>
+              <span lang="mn">Шууд үзэх</span><span lang="en">Live demo</span>
+            </a>
+            <span class="muted">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <span lang="mn">Эх код хаалттай — хүсэлтээр үзүүлнэ</span><span lang="en">Private repo — code on request</span>
+            </span>
+          </div>
+          <span class="proj-url">4-194-28-157.sslip.io/mn</span>
+        </div>
+      </article>
+
+      <article class="proj proj-feature rev reveal">
+        <a class="proj-media" href="https://github.com/Tserentogtokh-B/hand_gesture_game" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/projects/hand.webp" width="960" height="524" loading="lazy" alt="" />
+        </a>
+        <div class="proj-body">
+          <p class="proj-kicker">Computer Vision · Game AI</p>
+          <h3><span lang="mn">Хонио хашцгаая</span><span lang="en">Herd the Sheep <span class="alt">· Хонио хашцгаая</span></span></h3>
+          <p class="proj-desc">
+            <span lang="mn">Камерын өмнө долоовор хуруугаа хөдөлгөж тоглодог хонь хашаалах тоглоом. Тоглогч AI агенттай уралдаж, хониндоо хашаандаа түрүүлж оруулна.</span>
+            <span lang="en">A sheep-herding game you play by moving your index finger in front of a webcam, racing an AI agent to fill your pen first.</span>
+          </p>
+          <ul class="bullets">
+            <li><span lang="mn">MediaPipe-аар хурууны байрлалыг бодит хугацаанд мөрдөж, малчны хөдөлгөөн болгоно</span><span lang="en">Tracks the index finger in real time with MediaPipe and maps it to the shepherd's movement</span></li>
+            <li><span lang="mn">AI агент кадр бүрт Манхэттэн зайгаар хамгийн ойр хонийг сонгож, түүн рүү чиглэнэ</span><span lang="en">The AI agent picks the nearest sheep by Manhattan distance every tick and steers toward it</span></li>
+          </ul>
+          <ul class="chips"><li>Python</li><li>Pygame</li><li>OpenCV</li><li>MediaPipe</li></ul>
+          <div class="proj-links">
+            <a href="https://github.com/Tserentogtokh-B/hand_gesture_game" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+              <span lang="mn">Эх код</span><span lang="en">Source code</span>
+            </a>
+          </div>
+          <span class="proj-url">github.com/Tserentogtokh-B/hand_gesture_game</span>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <a class="proj-media" href="https://github.com/Tserentogtokh-B/mongolian-currency-counter" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/projects/currency.webp" width="960" height="550" loading="lazy" alt="" />
+        </a>
+        <div class="proj-body">
+          <p class="proj-kicker">Computer Vision</p>
+          <h3><span lang="mn">Монгол мөнгөн тэмдэгт таних, тоолох</span><span lang="en">Mongolian Currency Counter</span></h3>
+          <p class="proj-desc">
+            <span lang="mn">Зураг дээрх зоос, цаасан дэвсгэртийг илрүүлж, нэрлэсэн үнийг таниад нийт дүнг тоолно. ML, YOLO, бэлэн OCR ашиглаагүй — зөвхөн сонгодог computer vision.</span>
+            <span lang="en">Finds coins and banknotes in a photo, recognizes each denomination and adds up the total — no ML, YOLO or off-the-shelf OCR, just classical computer vision.</span>
+          </p>
+          <ul class="bullets">
+            <li><span lang="mn">Тоо байрлах хэсгийг (ROI) жишигтэй харьцуулж танина — 30 жишиг, 23 ангилал</span><span lang="en">Matches the number region (ROI) against references — 30 references, 23 classes</span></li>
+            <li><span lang="mn">Монгол хэлтэй Tkinter GUI, unittest-ээр автомат шалгалт</span><span lang="en">Mongolian-language Tkinter GUI and an automated unittest suite</span></li>
+          </ul>
+          <ul class="chips"><li>Python</li><li>OpenCV</li><li>Tkinter</li></ul>
+          <div class="proj-links">
+            <a href="https://github.com/Tserentogtokh-B/mongolian-currency-counter" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+              <span lang="mn">Эх код</span><span lang="en">Source code</span>
+            </a>
+          </div>
+          <span class="proj-url">github.com/Tserentogtokh-B/mongolian-currency-counter</span>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <a class="proj-media" href="https://github.com/Tserentogtokh-B/warehouse_robots-" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/projects/warehouse.webp" width="960" height="597" loading="lazy" alt="" />
+        </a>
+        <div class="proj-body">
+          <p class="proj-kicker">Multi-agent systems</p>
+          <h3><span lang="mn">Агуулахын автомат робот</span><span lang="en">Autonomous Warehouse Robots</span></h3>
+          <p class="proj-desc">
+            <span lang="mn">Олон робот хамтран захиалга гүйцэтгэх агуулахын симуляц. Роботууд мөргөлдөхгүйгээр замаа төлөвлөж, цэнэг багасахад өөрөө цэнэглэгч рүү буцна.</span>
+            <span lang="en">A simulation where a robot fleet fulfils warehouse orders, planning collision-free routes and heading back to charge when batteries run low.</span>
+          </p>
+          <ul class="bullets">
+            <li><span lang="mn">Олон агентын зам төлөвлөлт (MAPF) — мөргөлдөөн, түгжрэлээс сэргийлж замаа дахин тооцоолно</span><span lang="en">Multi-agent pathfinding (MAPF) with live re-routing to avoid collisions and deadlocks</span></li>
+            <li><span lang="mn">Сул роботод даалгавар хуваарилах; робот бүр төлөвийн машинаар (FSM) ажиллана</span><span lang="en">Dispatches tasks to idle robots; each robot runs its own finite state machine</span></li>
+          </ul>
+          <ul class="chips"><li>Python</li><li>Pygame</li><li>MAPF</li><li>FSM</li></ul>
+          <div class="proj-links">
+            <a href="https://github.com/Tserentogtokh-B/warehouse_robots-" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+              <span lang="mn">Эх код</span><span lang="en">Source code</span>
+            </a>
+          </div>
+          <span class="proj-url">github.com/Tserentogtokh-B/warehouse_robots-</span>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <a class="proj-media" href="https://github.com/Tserentogtokh-B/digger_game" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/projects/digger.webp" width="960" height="632" loading="lazy" alt="" />
+        </a>
+        <div class="proj-body">
+          <p class="proj-kicker">Game AI · Graphs</p>
+          <h3><span lang="mn">Digger — ухаалаг мангастай тоглоом</span><span lang="en">Digger with pathfinding enemies</span></h3>
+          <p class="proj-desc">
+            <span lang="mn">Аркад маягийн ухах тоглоомыг эхнээс нь бичсэн. Элс ухаж алт цуглуулна; доороос нь ухвал алт унаж, мангасыг дарж болно.</span>
+            <span lang="en">An arcade-style digging game written from scratch: tunnel through sand, collect gold, and drop falling gold on the monsters chasing you.</span>
+          </p>
+          <ul class="bullets">
+            <li><span lang="mn">Мангасууд кадр бүрт Dijkstra-аар тоглогч хүртэлх хамгийн богино замыг дахин олно</span><span lang="en">Monsters re-run Dijkstra every frame to find the shortest path to the player</span></li>
+            <li><span lang="mn">Сетка дээрх таталцал, мөргөлдөөн, дахин төрөх хугацаа</span><span lang="en">Grid physics: gravity, crush collisions and respawn timers</span></li>
+          </ul>
+          <ul class="chips"><li>Python</li><li>Pygame</li><li>Dijkstra</li></ul>
+          <div class="proj-links">
+            <a href="https://github.com/Tserentogtokh-B/digger_game" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+              <span lang="mn">Эх код</span><span lang="en">Source code</span>
+            </a>
+          </div>
+          <span class="proj-url">github.com/Tserentogtokh-B/digger_game</span>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <a class="proj-media" href="https://github.com/Tserentogtokh-B/player_vs_agent_games" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <!-- Drawn here: a solved 8-queens board and a tic-tac-toe grid -->
+          <svg viewBox="0 0 320 180" role="img" aria-label="8 queens and tic-tac-toe" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="180" fill="#efe9df"/>
+            <g transform="translate(34 18)">
+              <rect width="144" height="144" fill="#f8f3ea"/>
+              <path fill="#dccdb6" d="M18 0h18v18H18zM54 0h18v18H54zM90 0h18v18H90zM126 0h18v18h-18zM0 18h18v18H0zM36 18h18v18H36zM72 18h18v18H72zM108 18h18v18h-18zM18 36h18v18H18zM54 36h18v18H54zM90 36h18v18H90zM126 36h18v18h-18zM0 54h18v18H0zM36 54h18v18H36zM72 54h18v18H72zM108 54h18v18h-18zM18 72h18v18H18zM54 72h18v18H54zM90 72h18v18H90zM126 72h18v18h-18zM0 90h18v18H0zM36 90h18v18H36zM72 90h18v18H72zM108 90h18v18h-18zM18 108h18v18H18zM54 108h18v18H54zM90 108h18v18H90zM126 108h18v18h-18zM0 126h18v18H0zM36 126h18v18H36zM72 126h18v18H72zM108 126h18v18h-18z"/>
+              <g fill="#c84b2f" font-family="Segoe UI Symbol, DejaVu Sans, serif" font-size="15" text-anchor="middle">
+                <text x="9" y="14">♛</text><text x="27" y="122">♛</text><text x="45" y="86">♛</text><text x="63" y="140">♛</text>
+                <text x="81" y="32">♛</text><text x="99" y="68">♛</text><text x="117" y="104">♛</text><text x="135" y="50">♛</text>
+              </g>
+              <rect width="144" height="144" fill="none" stroke="#b9ab95" stroke-width="1.5"/>
+            </g>
+            <g transform="translate(206 38)" stroke-linecap="round">
+              <path d="M34 0v104M70 0v104M0 34h104M0 70h104" stroke="#8a8078" stroke-width="3"/>
+              <g stroke="#1a1714" stroke-width="5"><path d="M7 7l20 20M27 7 7 27"/><path d="M43 43l20 20M63 43 43 63"/><path d="M79 79l18 18M97 79 79 97"/></g>
+              <g fill="none" stroke="#c84b2f" stroke-width="5"><circle cx="88" cy="17" r="10"/><circle cx="17" cy="88" r="10"/></g>
+              <path d="M5 5l94 94" stroke="#2d6a4f" stroke-width="3" opacity=".75"/>
+            </g>
+          </svg>
+        </a>
+        <div class="proj-body">
+          <p class="proj-kicker">Search · Adversarial AI</p>
+          <h3><span lang="mn">Хүн vs AI тоглоомууд</span><span lang="en">Player vs. AI Games</span></h3>
+          <p class="proj-desc">
+            <span lang="mn">Хиймэл оюуны сонгодог хайлтын аргыг тус бүр харуулсан гурван тоглоом.</span>
+            <span lang="en">Three small games, each built around a classic AI search technique.</span>
+          </p>
+          <ul class="bullets">
+            <li><span lang="mn">Икс-Оу — Minimax + Alpha-Beta тайралттай AI</span><span lang="en">Tic-tac-toe — AI using Minimax with alpha-beta pruning</span></li>
+            <li><span lang="mn">Шилжих хавтан (8-puzzle) — A* хайлт</span><span lang="en">Sliding 8-puzzle — solved with A* search</span></li>
+            <li><span lang="mn">8 хатан — төлөвийн хайлт, зөрчлийг тайрах</span><span lang="en">8 Queens — state-space search with constraint pruning</span></li>
+          </ul>
+          <ul class="chips"><li>Python</li><li>Minimax</li><li>A*</li></ul>
+          <div class="proj-links">
+            <a href="https://github.com/Tserentogtokh-B/player_vs_agent_games" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+              <span lang="mn">Эх код</span><span lang="en">Source code</span>
+            </a>
+          </div>
+          <span class="proj-url">github.com/Tserentogtokh-B/player_vs_agent_games</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="more-link reveal">
+      <a class="btn btn-ghost" href="https://github.com/Tserentogtokh-B?tab=repositories" target="_blank" rel="noopener">
+        <span lang="mn">Бусад төслүүдийг GitHub дээр үзэх</span><span lang="en">More on GitHub</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═════════ AWARDS · EDUCATION · CERTIFICATES ═════════ -->
+  <section class="sec wrap" id="awards">
+    <header class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <h2><span lang="mn">Шагнал, боловсрол</span><span lang="en">Awards &amp; education</span></h2>
+    </header>
+    <div class="two-col">
+      <div class="reveal">
+        <h3 class="col-title"><span lang="mn">Шагнал, тэмцээн, тэтгэлэг</span><span lang="en">Awards, competitions &amp; scholarships</span></h3>
+        <ol class="timeline">
+          <li>
+            <span class="t-date">2026</span>
+            <div class="t-title">Ortoo CTF<span class="t-badge">CTF</span></div>
+          </li>
+          <li>
+            <span class="t-date">2026</span>
+            <div class="t-title">Open Parliament Hackathon<span class="t-badge">Hackathon</span></div>
+          </li>
+          <li class="sch">
+            <span class="t-date">2026</span>
+            <div class="t-title"><span lang="mn">Голомт банкны тэтгэлэг</span><span lang="en">Golomt Bank Scholarship</span><span class="t-badge"><span lang="mn">Тэтгэлэг</span><span lang="en">Scholarship</span></span></div>
+          </li>
+          <li class="sch">
+            <span class="t-date"><span lang="mn">2025 намар</span><span lang="en">Fall 2025</span></span>
+            <div class="t-title"><span lang="mn">Teso Group тэтгэлэг</span><span lang="en">Teso Group Scholarship</span><span class="t-badge"><span lang="mn">Тэтгэлэг</span><span lang="en">Scholarship</span></span></div>
+          </li>
+          <li class="sch">
+            <span class="t-date"><span lang="mn">2024 намар</span><span lang="en">Fall 2024</span></span>
+            <div class="t-title"><span lang="mn">MCS Group тэтгэлэг</span><span lang="en">MCS Group Scholarship</span><span class="t-badge"><span lang="mn">Тэтгэлэг</span><span lang="en">Scholarship</span></span></div>
+          </li>
+        </ol>
+      </div>
+      <div class="reveal">
+        <h3 class="col-title"><span lang="mn">Боловсрол</span><span lang="en">Education</span></h3>
+        <div class="card edu-card">
+          <div class="edu-school"><span lang="mn">Монгол Улсын Их Сургууль (МУИС)</span><span lang="en">National University of Mongolia (NUM)</span></div>
+          <div class="edu-prog">
+            <span lang="mn">Компьютерын ухаан, бакалавр · Мэдээлэл, компьютерын ухааны тэнхим</span>
+            <span lang="en">Bachelor's in Computer Science · Dept. of Information and Computer Sciences</span>
+          </div>
+          <div class="pills">
+            <span class="pill"><span lang="mn">2023 – 2027 (хавар)</span><span lang="en">2023 – spring 2027</span></span>
+            <span class="pill"><span lang="mn">4-р түвшин</span><span lang="en">4th year</span></span>
+            <span class="pill g">GPA 3.6 / 4.0</span>
+          </div>
+          <p class="edu-note">
+            <span lang="mn">Зөвхөн <b>бакалаврын судалгааны ажил</b> үлдсэн. ЭЕШ: <b>720</b> оноо (2023).</span>
+            <span lang="en">Only the <b>bachelor's thesis</b> remains. National entrance exam (ЭЕШ): <b>720</b> (2023).</span>
+          </p>
+        </div>
+
+        <h3 class="col-title"><span lang="mn">Сургалт, сертификат</span><span lang="en">Training &amp; certificates</span></h3>
+        <ul class="certs">
+          <li class="card">
+            <div>
+              <div class="t">Grow with Google — AI Engineer</div>
+              <div class="s">Teach For Mongolia</div>
+            </div>
+            <div class="d">2026.11 –<br /><span class="live"><span lang="mn">Суралцаж байна</span><span lang="en">In progress</span></span></div>
+          </li>
+          <li class="card">
+            <div>
+              <div class="t">Billion Trees</div>
+              <div class="s"><span lang="mn">Сертификат</span><span lang="en">Certificate</span></div>
+            </div>
+            <div class="d">2026.10.18</div>
+          </li>
+          <li class="card">
+            <div>
+              <div class="t"><span lang="mn">Хиймэл Оюун Ухааны Улсын Олимпиад</span><span lang="en">National AI Olympiad</span></div>
+              <div class="s"><span lang="mn">Зөвлөх багшийн сертификат</span><span lang="en">Mentor certificate</span></div>
+            </div>
+            <div class="d">2025</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ SKILLS ═════════ -->
+  <section class="sec wrap" id="skills">
+    <header class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <h2><span lang="mn">Ур чадвар</span><span lang="en">Skills</span></h2>
+    </header>
+    <div class="skills">
+      <div class="card skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">&lt;/&gt;</span><span lang="mn">Програмчлалын хэл</span><span lang="en">Programming languages</span></h3>
+        <ul class="tags"><li class="strong">C / C++</li><li class="strong">JavaScript</li><li class="strong">HTML / CSS</li><li>SQL</li><li>Python</li><li>TypeScript</li><li>Java</li></ul>
+      </div>
+      <div class="card skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">⇄</span><span lang="mn">Backend, веб</span><span lang="en">Backend &amp; web</span></h3>
+        <ul class="tags">
+          <li class="strong">PostgreSQL</li>
+          <li>PostGIS</li>
+          <li>Django / DRF</li>
+          <li>FastAPI</li>
+          <li>Flask</li>
+          <li>Celery</li>
+          <li>React / Next.js</li>
+          <li><span lang="mn">Өгөгдлийн сан</span><span lang="en">Database design</span></li>
+          <li>JSON Web Token (JWT)</li>
+          <li>TCP/IP</li>
+          <li><span lang="mn">Веб тест</span><span lang="en">Web testing</span></li>
+          <li><span lang="mn">Вебсайт оновчлол</span><span lang="en">Website optimization</span></li>
+          <li><span lang="mn">Вебсайтын шинжилгээ</span><span lang="en">Web analytics</span></li>
+        </ul>
+      </div>
+      <div class="card skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">◎</span><span lang="mn">Машин сургалт, өгөгдөл</span><span lang="en">ML &amp; data</span></h3>
+        <ul class="tags">
+          <li><span lang="mn">Машин сургалт</span><span lang="en">Machine learning</span></li>
+          <li><span lang="mn">ML алгоритм</span><span lang="en">ML algorithms</span></li>
+          <li>XGBoost · Random Forest</li>
+          <li>Google Earth Engine</li>
+          <li><span lang="mn">ГМС, зайнаас тандан судлал</span><span lang="en">GIS &amp; remote sensing</span></li>
+          <li>OpenCV</li>
+          <li>MediaPipe</li>
+          <li><span lang="mn">Өгөгдөл бэлтгэх, цэвэрлэх</span><span lang="en">Data preparation &amp; cleaning</span></li>
+          <li><span lang="mn">Өгөгдлийн шинжилгээ</span><span lang="en">Data analysis</span></li>
+          <li><span lang="mn">Өгөгдөл дүрслэл</span><span lang="en">Data visualization</span></li>
+        </ul>
+      </div>
+      <div class="card skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">∑</span><span lang="mn">Алгоритм, математик</span><span lang="en">Algorithms &amp; math</span></h3>
+        <ul class="tags">
+          <li><span lang="mn">Өгөгдлийн бүтэц, алгоритм</span><span lang="en">Data structures &amp; algorithms</span></li>
+          <li>A* · Dijkstra · Minimax</li>
+          <li>Multi-agent pathfinding</li>
+          <li><span lang="mn">Статистик</span><span lang="en">Statistics</span></li>
+          <li><span lang="mn">Магадлалын онол</span><span lang="en">Probability theory</span></li>
+          <li><span lang="mn">Математик загварчлал</span><span lang="en">Mathematical modeling</span></li>
+        </ul>
+      </div>
+      <div class="card skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">▤</span><span lang="mn">Хэрэгсэл, оффис</span><span lang="en">Tools &amp; office</span></h3>
+        <ul class="tags">
+          <li>Git &amp; GitHub</li>
+          <li>Docker</li>
+          <li>GitHub Actions CI</li>
+          <li>Pygame</li>
+          <li>Tkinter</li>
+          <li class="strong">PowerPoint</li>
+          <li>Excel</li>
+          <li>Word</li>
+          <li><span lang="mn">AI хэрэгслийг зохистой ашиглах</span><span lang="en">Responsible use of AI tools</span></li>
+        </ul>
+      </div>
+      <div class="card skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">Aa</span><span lang="mn">Гадаад хэл</span><span lang="en">Languages</span></h3>
+        <ul class="lang-list">
+          <li><span lang="mn">Монгол</span><span lang="en">Mongolian</span> <span class="lang-lvl native"><span lang="mn">Эх хэл</span><span lang="en">Native</span></span></li>
+          <li><span lang="mn">Англи</span><span lang="en">English</span> <span class="lang-lvl"><span lang="mn">Ахисан дунд шат</span><span lang="en">Upper-intermediate</span></span></li>
+        </ul>
+      </div>
+      <div class="card skill-group wide reveal">
+        <h3><span class="ic" aria-hidden="true">✦</span><span lang="mn">Хувийн ур чадвар</span><span lang="en">Soft skills</span></h3>
+        <ul class="tags">
+          <li class="strong"><span lang="mn">Үйлчлүүлэгчтэй харилцах</span><span lang="en">Client communication</span></li>
+          <li><span lang="mn">Асуудал шийдвэрлэх</span><span lang="en">Problem solving</span></li>
+          <li><span lang="mn">Багаар ажиллах</span><span lang="en">Teamwork</span></li>
+          <li><span lang="mn">Баг хамт олонтой харилцах</span><span lang="en">Team communication</span></li>
+          <li><span lang="mn">Харилцааны чадвар</span><span lang="en">Communication</span></li>
+          <li><span lang="mn">Анхааралтай сонсох</span><span lang="en">Active listening</span></li>
+          <li><span lang="mn">Ярих, илтгэх</span><span lang="en">Public speaking</span></li>
+          <li><span lang="mn">Тайлан бэлтгэх</span><span lang="en">Report writing</span></li>
+          <li><span lang="mn">Цагийн менежмент</span><span lang="en">Time management</span></li>
+          <li><span lang="mn">Дасан зохицох</span><span lang="en">Adaptability</span></li>
+          <li><span lang="mn">Эерэг хандлага</span><span lang="en">Positive attitude</span></li>
+        </ul>
+      </div>
+      <div class="card skill-group reveal">
+        <h3><span class="ic" aria-hidden="true">♡</span><span lang="mn">Сонирхол, спорт</span><span lang="en">Interests &amp; sports</span></h3>
+        <ul class="tags">
+          <li>AI / ML</li>
+          <li><span lang="mn">Сагсан бөмбөг</span><span lang="en">Basketball</span></li>
+          <li><span lang="mn">Гар бөмбөг</span><span lang="en">Volleyball</span></li>
+          <li><span lang="mn">Шатар</span><span lang="en">Chess</span></li>
+          <li><span lang="mn">Визуал контент</span><span lang="en">Visual content</span></li>
+          <li><span lang="mn">Аялал</span><span lang="en">Travel</span></li>
+          <li><span lang="mn">Ууланд алхах</span><span lang="en">Hiking</span></li>
+          <li><span lang="mn">Ном унших</span><span lang="en">Reading</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="skills-note reveal"><i aria-hidden="true"></i><span lang="mn">Хамгийн сайн эзэмшсэн</span><span lang="en">Strongest</span></p>
+  </section>
+
+  <!-- ═════════ CONTACT ═════════ -->
+  <section class="wrap" id="contact">
+    <div class="contact reveal">
+      <p class="eyebrow"><span lang="mn">Холбоо барих</span><span lang="en">Contact</span></p>
+      <h2><span lang="mn">Хамтдаа <em>ажиллах</em> уу?</span><span lang="en">Let's <em>work</em> together.</span></h2>
+      <p>
+        <span lang="mn">Ажлын байр, дадлага эсвэл сонирхолтой төслийн талаар имэйл бичих юм уу залгаарай — хурдан хариулна.</span>
+        <span lang="en">Email or call me about a job, an internship or an interesting project — I'll get back to you quickly.</span>
+      </p>
+      <div class="contact-row">
+        <a class="btn" href="mailto:tserentogtoh1119@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          tserentogtoh1119@gmail.com
+        </a>
+        <button class="btn btn-ghost" type="button" id="copyEmail">
+          <span class="copy-default"><span lang="mn">Имэйл хуулах</span><span lang="en">Copy email</span></span>
+          <span class="copy-done"><span lang="mn">Хуулсан ✓</span><span lang="en">Copied ✓</span></span>
+        </button>
+        <a class="btn btn-ghost" href="tel:+97686230993">+976 8623 0993</a>
+        <a class="btn btn-ghost" href="tel:+97680864846">+976 8086 4846</a>
+        <a class="btn btn-ghost" href="https://github.com/Tserentogtokh-B" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 <span lang="mn">Батбаяр Цэрэнтогтох · Улаанбаатар</span><span lang="en">Tserentogtokh Batbayar · Ulaanbaatar</span></span>
+    <span><a href="#top"><span lang="mn">Дээш буцах ↑</span><span lang="en">Back to top ↑</span></a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var TITLES = {
+    mn: 'Батбаяр Цэрэнтогтох — Backend хөгжүүлэгч · Portfolio',
+    en: 'Tserentogtokh Batbayar — Backend Developer · Portfolio'
+  };
+
+  function setLang(lang, save) {
+    root.setAttribute('data-lang', lang);
+    root.lang = lang;
+    document.title = TITLES[lang];
+    document.getElementById('langBtn').setAttribute('aria-label', lang === 'mn' ? 'Switch to English' : 'Монгол хэл рүү шилжих');
+    document.querySelectorAll('[data-cv]').forEach(function (a) { a.href = 'cv-' + lang + '.pdf'; });
+    if (save) {
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      var url = new URL(location.href);
+      if (lang === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+  }
+  setLang(root.getAttribute('data-lang') || 'mn', false);
+
+  document.getElementById('langBtn').addEventListener('click', function () {
+    setLang(root.getAttribute('data-lang') === 'mn' ? 'en' : 'mn', true);
+  });
+
+  // Copy email
+  var copyBtn = document.getElementById('copyEmail');
+  copyBtn.addEventListener('click', function () {
+    var done = function () {
+      copyBtn.classList.add('copied');
+      setTimeout(function () { copyBtn.classList.remove('copied'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('tserentogtoh1119@gmail.com').then(done, function () { location.href = 'mailto:tserentogtoh1119@gmail.com'; });
+    } else {
+      location.href = 'mailto:tserentogtoh1119@gmail.com';
+    }
+  });
+
+  // Nav border once the page scrolls
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Fade sections in as they scroll into view
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+  // Printing (Ctrl+P) shows everything, even sections not yet scrolled to
+  window.addEventListener('beforeprint', function () { items.forEach(function (el) { el.classList.add('in'); }); });
+})();
+</script>
+</body>
+</html>
