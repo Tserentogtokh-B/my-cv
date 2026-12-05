@@ -298,7 +298,14 @@
       display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden;
       background: #e9e3d9; border-bottom: 1px solid var(--line);
     }
-    .proj-media img, .proj-media svg { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s; }
+    .proj-media > img, .proj-media > svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: top center; transition: transform .5s;
+    }
+    /* Browsers without aspect-ratio (older Safari): keep the 16:9 box with padding */
+    @supports not (aspect-ratio: 16 / 9) {
+      .proj-media { height: 0; padding-top: 56.25%; }
+    }
     .proj:hover .proj-media img { transform: scale(1.035); }
     .proj-body { display: flex; flex-direction: column; flex: 1; padding: 1.4rem 1.5rem 1.5rem; }
     .proj-kicker {
@@ -325,19 +332,6 @@
     .proj-links svg { width: 1rem; height: 1rem; }
     .proj-url { display: none; }
 
-    .proj-feature { grid-column: 1 / -1; flex-direction: row; }
-    .proj-feature .proj-media { flex: 1.25; aspect-ratio: auto; min-height: 340px; border-bottom: none; border-right: 1px solid var(--line); }
-    .proj-feature .proj-body { flex: 1; padding: 2rem 2rem 1.8rem; }
-    .proj-feature h3 { font-size: 1.5rem; }
-    .proj-feature.rev { flex-direction: row-reverse; }
-    .proj-feature.rev .proj-media { border-right: none; border-left: 1px solid var(--line); }
-    .proj-flag .proj-media { flex: 1.5; min-height: 420px; }
-    .proj-flag .proj-media img { object-position: left top; }
-    .proj-badge {
-      display: inline-block; margin-left: .5rem; vertical-align: middle;
-      font-family: var(--mono); font-size: .62rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
-      padding: .15rem .5rem; border-radius: 4px; color: var(--paper); background: var(--accent);
-    }
     .proj-links .live { color: var(--green); }
     .proj-links .live .dot { margin-right: .15rem; }
     .proj-links .muted { font-size: .82rem; font-weight: 400; color: var(--ink3); display: inline-flex; align-items: center; gap: .35rem; }
@@ -448,12 +442,6 @@
       .job { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.6rem 1.5rem; }
       .skills { grid-template-columns: 1fr 1fr; }
       .skill-group.wide { grid-column: auto; }
-      .proj-feature { flex-direction: column; }
-      .proj-feature .proj-media { aspect-ratio: 16 / 9; min-height: 0; border-right: none; border-bottom: 1px solid var(--line); }
-      .proj-feature .proj-body { padding: 1.4rem 1.5rem 1.5rem; }
-      .proj-feature.rev { flex-direction: column; }
-      .proj-feature.rev .proj-media { border-left: none; }
-      .proj-flag .proj-media { min-height: 0; }
     }
     @media (max-width: 680px) {
       .hero { grid-template-columns: 1fr; padding-top: 2.5rem; gap: 2rem; }
@@ -510,11 +498,10 @@
       .role-row { padding: .6rem 1rem; margin-top: .6rem; }
 
       .projects { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
-      .proj, .proj-feature, .proj-feature.rev { flex-direction: column; border-radius: 8px; grid-column: auto; break-inside: avoid; }
-      .proj-badge { padding: .05rem .35rem; }
+      .proj { border-radius: 8px; break-inside: avoid; }
       .proj:hover { transform: none; }
-      .proj-body, .proj-feature .proj-body { padding: .8rem .95rem; }
-      .proj h3, .proj-feature h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+      .proj-body { padding: .8rem .95rem; }
+      .proj h3 { font-size: 1.1rem; margin-bottom: .3rem; }
       .proj-desc { font-size: .9rem; margin-bottom: .45rem; }
       .proj .bullets { margin-bottom: .5rem; gap: .2rem; }
       .proj .bullets li { font-size: .86rem; }
@@ -526,11 +513,6 @@
       .certs { gap: .35rem; }
       .certs li { padding: .4rem .8rem; break-inside: avoid; }
       .col-title { margin-bottom: .6rem; }
-      /* MFIS: full width, bullets in two columns */
-      .proj-flag { grid-column: 1 / -1 !important; }
-      .proj-flag .bullets { display: block; columns: 2; column-gap: 1.6rem; }
-      .proj-flag .bullets li { break-inside: avoid; margin-bottom: .25rem; }
-
       /* Skills print as a compact list: "Group — a · b · c" */
       .skills { display: block; }
       .skill-group {
@@ -593,8 +575,8 @@
         <span lang="en"><span class="line">Tserentogtokh</span> <span class="line"><em>Batbayar</em></span></span>
       </h1>
       <p class="lead">
-        <span lang="mn"><strong>Rookie Systems</strong>-д backend, fullstack болон машин сургалтын чиглэлээр ажилласан, МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. Сүүлд хиймэл дагуулын зураг, машин сургалтаар Монголын ойн мэдээллийн систем <strong>MFIS</strong>-ийг бүтээж, Azure дээр ажиллуулж байна.</span>
-        <span lang="en">Final-year Computer Science student at NUM with hands-on backend, full-stack and machine-learning work at <strong>Rookie Systems</strong>. Most recently I built <strong>MFIS</strong>, a satellite-and-ML forest intelligence system for Mongolia, now live on Azure.</span>
+        <span lang="mn"><strong>Rookie Systems</strong>-д backend, fullstack болон машин сургалтын чиглэлээр ажилласан, МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. AI, алгоритм, computer vision ашиглан бодит ажилладаг програм бүтээх дуртай.</span>
+        <span lang="en">Final-year Computer Science student at NUM with hands-on backend, full-stack and machine-learning work at <strong>Rookie Systems</strong>. I like building things that actually run, with AI, algorithms and computer vision.</span>
       </p>
       <p class="status"><span class="dot" aria-hidden="true"></span>
         <span lang="mn">Бүтэн цагаар ажиллах боломжтой</span>
@@ -654,8 +636,7 @@
         <p lang="mn">
           Би <strong>компьютерын ухааны</strong> чиглэлээр суралцаж буй, <strong>бүтэн цагаар ажиллах боломжтой</strong> 4-р түвшний оюутан.
           Ирэх хавар төгсөх бөгөөд бакалаврын судалгааны ажлаас өөр хичээлгүй. Rookie Systems-д backend хөгжүүлэгчээр ажиллаж,
-          веб систем, eKYC өгөгдөл, машин сургалтын загвар дээр ажилласан бөгөөд 3 хүнтэй баг удирдсан. Хамгийн том төсөл маань
-          <strong>MFIS</strong> — хиймэл дагуулын өгөгдөл, машин сургалт, Django, Next.js-ээр бүтээсэн ойн мэдээллийн систем.
+          веб систем, eKYC өгөгдөл, машин сургалтын загвар дээр ажилласан бөгөөд 3 хүнтэй баг удирдсан.
         </p>
         <p lang="mn">
           Мэргэжлийн хүрээнд <strong>машин сургалт</strong>, алгоритмын бодлого бодох сонирхолтой; шинэ зүйл сурах, асуудал шийдвэрлэх дуртай.
@@ -665,8 +646,7 @@
         <p lang="en">
           I'm a final-year <strong>Computer Science</strong> student, <strong>available for full-time work</strong>. I graduate next spring
           and only my bachelor's thesis remains. At Rookie Systems I worked as a backend developer on a customer-facing web system,
-          eKYC data and machine-learning models, and led a team of three. My biggest project is <strong>MFIS</strong>, a forest
-          intelligence system built with satellite data, machine learning, Django and Next.js.
+          eKYC data and machine-learning models, and led a team of three.
         </p>
         <p lang="en">
           I'm most interested in <strong>machine learning</strong> and algorithmic problem solving, and I enjoy learning new things and
@@ -737,30 +717,29 @@
       <h2><span lang="mn">Сонгосон төслүүд</span><span lang="en">Selected projects</span></h2>
     </header>
     <p class="sec-sub reveal">
-      <span lang="mn">MFIS шууд ажиллаж байгаа; бусад нь GitHub дээр эх кодтойгоо нээлттэй.</span>
-      <span lang="en">MFIS is live online; the rest are open source on GitHub.</span>
+      <span lang="mn">Эх код болон шууд үзэх холбоостой.</span>
+      <span lang="en">With source code and live links.</span>
     </p>
 
     <div class="projects">
 
-      <article class="proj proj-feature proj-flag reveal">
+      <article class="proj reveal">
         <a class="proj-media" href="https://4-194-28-157.sslip.io/mn" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/projects/mfis.webp" width="1200" height="717" loading="lazy" alt="" />
         </a>
         <div class="proj-body">
           <p class="proj-kicker">Full-stack · Geospatial ML</p>
-          <h3>MFIS<span class="proj-badge"><span lang="mn">Гол төсөл</span><span lang="en">Flagship</span></span></h3>
+          <h3><span lang="mn">MFIS — Монголын ойн мэдээллийн систем</span><span lang="en">MFIS — Mongolian Forest Intelligence System</span></h3>
           <p class="proj-desc">
-            <span lang="mn"><b>Монголын ойн мэдээллийн систем.</b> Хиймэл дагуулын зураг, ГМС, машин сургалтаар ойн нөөц, өөрчлөлт, түймрийн эрсдлийг шинжилж, шийдвэр гаргалтыг дэмжих геоорон зайн самбар (FOREST200 хичээлийн төсөл).</span>
-            <span lang="en"><b>Mongolian Forest Intelligence System.</b> A geospatial decision-support dashboard that tracks forest cover, change and fire risk from satellite imagery, GIS and machine learning (FOREST200 course project).</span>
+            <span lang="mn">Хиймэл дагуулын зураг, ГМС, машин сургалтаар ойн нөөц, өөрчлөлт, түймрийн эрсдлийг шинжлэх геоорон зайн самбар (FOREST200 хичээлийн төсөл).</span>
+            <span lang="en">A geospatial dashboard that tracks forest cover, change and fire risk from satellite imagery, GIS and machine learning (FOREST200 course project).</span>
           </p>
           <ul class="bullets">
             <li><span lang="mn">Ой/ой бус зураглал — Random Forest, 10 км блок CV; 659 лавлах цэгээр шалгасан нарийвчлал <strong>92.1%</strong></span><span lang="en">Forest/non-forest map — Random Forest with 10 km spatial block CV; <strong>92.1%</strong> accuracy on 659 reference points</span></li>
-            <li><span lang="mn">Түймрийн эрсдэл (XGBoost), биомасс (GEDI + Sentinel-2), өөрчлөлт илрүүлэлт (dNBR, LandTrendr)</span><span lang="en">Fire-risk (XGBoost), biomass (GEDI + Sentinel-2) and change-detection (dNBR, LandTrendr) modules</span></li>
-            <li><span lang="mn">NASA FIRMS-ийн галын мэдээ 15 мин тутам, өдөр бүр түймрийн аюулын индекс (FWI), бүх аймаг, сумын статистик, PDF тайлан</span><span lang="en">Live NASA FIRMS fire detections every 15 min, a daily Fire Weather Index, stats for every aimag and soum, PDF reports</span></li>
-            <li><span lang="mn">Django REST + PostGIS API, Next.js + MapLibre самбар, Celery, 8 Docker үйлчилгээ, CI (pytest, mypy, vitest, Playwright)</span><span lang="en">Django REST + PostGIS API, Next.js + MapLibre front end, Celery, 8 Docker services, CI with pytest, mypy, vitest and Playwright</span></li>
+            <li><span lang="mn">Түймрийн эрсдэл (XGBoost), биомасс, өөрчлөлт илрүүлэлт; NASA FIRMS-ийн галын мэдээ 15 мин тутам</span><span lang="en">Fire risk (XGBoost), biomass and change detection; live NASA FIRMS fire data every 15 min</span></li>
+            <li><span lang="mn">Django REST + PostGIS API, Next.js + MapLibre самбар, Docker, CI</span><span lang="en">Django REST + PostGIS API, Next.js + MapLibre front end, Docker, CI</span></li>
           </ul>
-          <ul class="chips"><li>Python</li><li>Django</li><li>PostGIS</li><li>Celery</li><li>Next.js</li><li>TypeScript</li><li>MapLibre</li><li>Earth Engine</li><li>XGBoost</li><li>Docker</li><li>Azure</li></ul>
+          <ul class="chips"><li>Python</li><li>Django</li><li>PostGIS</li><li>Next.js</li><li>Earth Engine</li><li>XGBoost</li><li>Docker</li></ul>
           <div class="proj-links">
             <a class="live" href="https://4-194-28-157.sslip.io/mn" target="_blank" rel="noopener">
               <span class="dot" aria-hidden="true"></span>
@@ -768,14 +747,14 @@
             </a>
             <span class="muted">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-              <span lang="mn">Эх код хаалттай — хүсэлтээр үзүүлнэ</span><span lang="en">Private repo — code on request</span>
+              <span lang="mn">Эх код хаалттай</span><span lang="en">Private repo</span>
             </span>
           </div>
           <span class="proj-url">4-194-28-157.sslip.io/mn</span>
         </div>
       </article>
 
-      <article class="proj proj-feature rev reveal">
+      <article class="proj reveal">
         <a class="proj-media" href="https://github.com/Tserentogtokh-B/hand_gesture_game" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/projects/hand.webp" width="960" height="524" loading="lazy" alt="" />
         </a>
