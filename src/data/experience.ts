@@ -41,10 +41,9 @@ export const jobs: Job[] = [
     duration: { mn: '3 сар', en: '3 months' },
     place: { mn: 'Улаанбаатар', en: 'Ulaanbaatar' },
     bullets: [
-      { mn: 'Компанийн харилцагчдын ашигладаг <strong>вэб системийн</strong> нүүр болон ар талыг хөгжүүлсэн', en: "Built features on both the front and back end of the company's customer <strong>web system</strong>" },
-      { mn: 'Хүнийг онлайнаар таньж баталгаажуулдаг <strong>eKYC</strong> системд зориулж өгөгдөл цэвэрлэж, бэлтгэсэн', en: "Cleaned and prepared data for an <strong>eKYC</strong> system that verifies people's identity online" },
+      { mn: 'Компанийн үйлчлүүлэгчдэд зориулсан <strong>вэб системийг</strong> хөгжүүлсэн', en: "Developed the company's customer-facing <strong>web system</strong>" },
+      { mn: 'Хүнийг царайгаар нь таньж баталгаажуулдаг <strong>eKYC</strong> системд зориулж өгөгдөл цэвэрлэж, бэлтгэсэн', en: 'Cleaned and prepared data for an <strong>eKYC</strong> system that verifies people by their face' },
       { mn: 'Бусад төсөлд зориулж өгөгдөл бэлтгэж, <strong>машин сургалтын загвар</strong> сургасан', en: 'Prepared data and trained <strong>machine-learning models</strong> for other projects' },
-      { mn: '<strong>3 хүнтэй багийг</strong> ахалсан', en: 'Led a <strong>team of three</strong>' },
     ],
     subrole: { title: { mn: 'AI инженер — дадлага', en: 'AI Engineer — internship' }, dates: '2026.06.01 – 2026.07.01' },
     tags: [
@@ -59,7 +58,6 @@ export const jobs: Job[] = [
         { mn: 'Байгууллагын хэрэглэгчидтэй харилцах <strong>веб систем</strong> дээр fullstack хөгжүүлэгчийн үүрэг гүйцэтгэсэн', en: "Worked as a full-stack developer on the company's customer-facing <strong>web system</strong>" },
         { mn: '<strong>eKYC</strong> (цахимаар таньж баталгаажуулах) систем дээр өгөгдөл бэлтгэх, цэвэрлэх ажил хийсэн', en: 'Prepared and cleaned data for an <strong>eKYC</strong> identity-verification system' },
         { mn: 'Бусад төсөлд өгөгдөл бэлтгэж, <strong>машин сургалтын загвар</strong> сургасан', en: 'Built datasets and trained <strong>machine-learning models</strong> for other projects' },
-        { mn: '<strong>3 хүнтэй баг</strong> удирдсан', en: 'Led a <strong>team of 3</strong>' },
       ],
     },
   },
@@ -68,7 +66,7 @@ export const jobs: Job[] = [
     role: { mn: 'Зөвлөх багш', en: 'Mentor' },
     dates: '2025',
     bullets: [
-      { mn: 'Хиймэл оюун ухааны олимпиадад оролцсон сурагчдад зөвлөх багшаар тусалсан', en: 'Mentored school students competing in the national AI olympiad' },
+      { mn: 'Хиймэл оюун ухааны олимпиадад оролцсон сурагчдад зөвлөх багшаар ажилласан', en: 'Worked as a mentor for students competing in the national AI olympiad' },
     ],
     tags: [{ mn: 'AI' }, { mn: 'Зөвлөх', en: 'Mentoring' }, { mn: 'Сертификат', en: 'Certificate' }],
     cv: {

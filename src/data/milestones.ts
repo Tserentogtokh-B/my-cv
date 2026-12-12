@@ -24,7 +24,7 @@ export const education = {
     { text: { mn: '4-р түвшин', en: '4th year' } },
     { text: { mn: 'GPA 3.6 / 4.0' }, ok: true },
   ] as { text: Text; ok?: boolean }[],
-  note: { mn: 'Зөвхөн <b>бакалаврын судалгааны ажил</b> үлдсэн. ЭЕШ: <b>720</b> оноо (2023).', en: "Only the <b>bachelor's thesis</b> remains. National entrance exam (ЭЕШ): <b>720</b> (2023)." } as Text,
+  note: { mn: 'Зөвхөн <b>бакалаврын судалгааны ажил</b> үлдсэн.', en: "Only the <b>bachelor's thesis</b> remains." } as Text,
 };
 
 /** `inProgress: true` adds "In progress" under the date. */

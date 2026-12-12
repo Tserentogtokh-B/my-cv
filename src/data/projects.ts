@@ -47,7 +47,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: { mn: 'MFIS — Монголын ойн мэдээллийн систем', en: 'MFIS — Mongolian Forest Intelligence System' },
-    featured: true,
+    featured: false,
     year: '2026',
     kind: 'Full-stack · Geospatial ML',
     note: { mn: 'FOREST200 хичээлийн төсөл', en: 'FOREST200 course project' },
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     bullets: [
       { mn: 'Хиймэл дагуулын зургаас ой, ой бус газрыг ялгадаг загвар сургасан — шалгалтын 659 цэгийн <strong>92.1%</strong>-ийг зөв таньсан (Random Forest)', en: 'Trained a model that tells forest from non-forest in satellite images — it got <strong>92.1%</strong> of 659 test points right (Random Forest)' },
       { mn: 'Түймрийн эрсдэл (XGBoost), ойн биомасс, өөрчлөлтийг тооцдог; NASA-гийн галын мэдээг 15 минут тутам шинэчилнэ', en: "Estimates fire risk (XGBoost), forest biomass and change; pulls NASA's live fire alerts every 15 minutes" },
-      { mn: 'Ар тал нь Django + PostGIS, газрын зураг нь Next.js + MapLibre; Docker, CI', en: 'Django + PostGIS behind the scenes, Next.js + MapLibre for the map; Docker, CI' },
+      { mn: 'Backend нь Django + PostGIS, газрын зураг нь Next.js + MapLibre; Docker, CI', en: 'Django + PostGIS on the backend, Next.js + MapLibre for the map; Docker, CI' },
     ],
     tags: ['Python', 'Django', 'PostGIS', 'Next.js', 'Earth Engine', 'XGBoost', 'Docker'],
     cv: {
@@ -79,7 +79,7 @@ export const projects: Project[] = [
   },
   {
     title: { mn: 'Belchika Dessert Station' },
-    featured: true,
+    featured: false,
     year: '2026',
     kind: 'Full-stack · Payments',
     note: { mn: 'Azure VM дээр ажиллаж байна', en: 'Running on an Azure VM' },
@@ -88,8 +88,8 @@ export const projects: Project[] = [
     image: { src: 'assets/projects/belchika.webp', width: 1440, height: 900 },
     tint: 'dessert',
     desc: {
-      mn: 'Улаанбаатарын амттаны газарт зориулсан сайт. Хэрэглэгч цэсээ үзээд урьдчилан захиалж, QPay-ээр төлөөд, захиалга нь хэзээ бэлэн болохыг шууд хардаг. Ажилчид бүх захиалгаа тусдаа самбараас хянана.',
-      en: 'A website for an Ulaanbaatar dessert shop. Customers browse the menu, order ahead, pay with QPay and see when their order is ready; staff track every order from their own dashboard.',
+      mn: 'Belchika Dessert Station амттаны газарт зориулсан сайт. Хэрэглэгч цэсээ үзээд урьдчилан захиалж, QPay-ээр төлөөд, захиалга нь хэзээ бэлэн болохыг шууд хардаг. Ажилчид бүх захиалгаа тусдаа самбараас хянана.',
+      en: 'A website for Belchika Dessert Station, a dessert shop in Ulaanbaatar. Customers browse the menu, order ahead, pay with QPay and see when their order is ready; staff track every order from their own dashboard.',
     },
     bullets: [
       { mn: 'Авах цаг нь сагсанд юу байгаагаас хамаарна: хайлдаг амттанд <strong>15 минутын</strong> нарийн цаг, бусдад 30 минутын завсар, бялууг хэд хоногийн өмнө захиална', en: "Pickup times adapt to what's in the cart: exact <strong>15-minute</strong> slots for anything that melts, 30-minute windows for the rest, and cakes ordered days ahead" },
@@ -117,8 +117,8 @@ export const projects: Project[] = [
     source: 'https://github.com/Tserentogtokh-B/hand_gesture_game',
     image: { src: 'assets/projects/hand.webp', width: 960, height: 524 },
     desc: {
-      mn: 'Камерын өмнө долоовор хуруугаа хөдөлгөөд хонио хашаа руу хөөдөг тоглоом. Компьютер таны хурууг шууд дагаж, нөгөө талд AI өрсөлдөгч хамгийн ойрын хонийг сонгон хөөж уралдана.',
-      en: 'Herd sheep by moving your finger in front of a webcam. The computer follows your finger in real time while an AI rival races you, always going for the nearest sheep.',
+      mn: 'Гарын хөдөлгөөнөөр тоглогчоо удирдаж, хонио барьж аваад хашаандаа хүргэдэг тоглоом. Та тоглогчоо өөрийн гараар удирдах бол нөгөө талд AI өрсөлдөгч өөрт хамгийн ойр байгаа хонийг богино замын алгоритм ашиглан барина.',
+      en: 'A game where you steer your shepherd with hand movements, catch sheep and carry them back to your pen. On the other side, an AI rival uses a shortest-path algorithm to catch whichever sheep is closest to it.',
     },
     tags: ['Python', 'Pygame', 'OpenCV', 'MediaPipe'],
     cv: {
@@ -174,29 +174,6 @@ export const projects: Project[] = [
       bullets: [
         { mn: 'Мангасууд кадр бүрт Dijkstra-аар тоглогч хүртэлх хамгийн богино замыг дахин олно', en: 'Monsters re-run Dijkstra every frame to find the shortest path to the player' },
         { mn: 'Сетка дээрх таталцал, мөргөлдөөн, дахин төрөх хугацаа', en: 'Grid physics: gravity, crush collisions and respawn timers' },
-      ],
-    },
-  },
-  {
-    title: { mn: 'Хүн vs AI тоглоомууд', en: 'Player vs. AI Games' },
-    featured: false,
-    kind: 'Search · Adversarial AI',
-    source: 'https://github.com/Tserentogtokh-B/player_vs_agent_games',
-    drawing: 'boards',
-    desc: {
-      mn: 'Компьютер тоглож, бодож өгдөг гурван жижиг тоглоом: Икс-Оу (Minimax), 8 хавтантай оньсого (A*), 8 хатан. Тус бүр нь компьютер хамгийн сайн нүүдлийг хэрхэн хайдгийг харуулна.',
-      en: 'Three small games the computer plays or solves: tic-tac-toe (Minimax), the sliding 8-puzzle (A*) and 8 Queens. Each one shows a classic way a computer searches for the best move.',
-    },
-    tags: ['Python', 'Minimax', 'A*'],
-    cv: {
-      desc: {
-        mn: 'Хиймэл оюуны сонгодог хайлтын аргыг тус бүр харуулсан гурван тоглоом.',
-        en: 'Three small games, each built around a classic AI search technique.',
-      },
-      bullets: [
-        { mn: 'Икс-Оу — Minimax + Alpha-Beta тайралттай AI', en: 'Tic-tac-toe — AI using Minimax with alpha-beta pruning' },
-        { mn: 'Шилжих хавтан (8-puzzle) — A* хайлт', en: 'Sliding 8-puzzle — solved with A* search' },
-        { mn: '8 хатан — төлөвийн хайлт, зөрчлийг тайрах', en: '8 Queens — state-space search with constraint pruning' },
       ],
     },
   },

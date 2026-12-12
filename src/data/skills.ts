@@ -31,7 +31,7 @@ export const siteSkills: (SkillGroup & { dots: string[] })[] = [
   {
     name: s('Машин сургалт, өгөгдөл', 'ML & data'),
     items: [
-      s('XGBoost'), s('Random Forest'), s('Google Earth Engine'), s('ГМС, зайнаас тандан судлал', 'GIS & remote sensing'), s('OpenCV'), s('MediaPipe'),
+      s('PyTorch'), s('scikit-learn'), s('Нейрон сүлжээ (CNN, Transformer)', 'Neural networks (CNN, Transformer)'), s('XGBoost'), s('Random Forest'), s('Google Earth Engine'), s('ГМС, зайнаас тандан судлал', 'GIS & remote sensing'), s('OpenCV'), s('MediaPipe'),
       s('Өгөгдөл бэлтгэх, цэвэрлэх', 'Data preparation & cleaning'), s('Шинжилгээ, дүрслэл', 'Analysis & visualization'),
     ],
     dots: ['blue', 'pink'],
@@ -47,7 +47,7 @@ export const siteSkills: (SkillGroup & { dots: string[] })[] = [
   {
     name: s('Хэрэгсэл', 'Tools'),
     items: [
-      s('Git & GitHub'), s('Docker'), s('GitHub Actions CI'), s('Pygame'), s('Tkinter'), s('Excel · Word · PowerPoint'),
+      s('Git & GitHub'), s('Docker'), s('GitHub Actions CI/CD'), s('Azure VM'), s('Linux'), s('Pygame'), s('Tkinter'), s('Excel · Word · PowerPoint'),
       s('AI хэрэгслийг зохистой ашиглах', 'Responsible use of AI tools'),
     ],
     dots: ['green'],
