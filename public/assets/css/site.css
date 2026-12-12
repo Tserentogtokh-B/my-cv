@@ -219,7 +219,8 @@ html[data-lang="en"] body [lang="mn"] { display: none !important; }
 }
 .portrait img, .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .portrait img { object-fit: contain; object-position: 50% 100%; transform: scale(1.12); transform-origin: 50% 100%; }
-.portrait canvas { opacity: 0; transition: opacity .3s; touch-action: pan-y; cursor: crosshair; }
+/* touch-action: none → sliding a finger on the photo moves the colour lens instead of scrolling */
+.portrait canvas { opacity: 0; transition: opacity .3s; touch-action: none; cursor: crosshair; }
 .portrait.gl-ready canvas { opacity: 1; }
 .portrait.gl-ready img { visibility: hidden; }
 .portrait-hint {
