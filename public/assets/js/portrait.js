@@ -77,6 +77,7 @@
     // Tweenable state
     this.cell = this.cellCss;   // CSS px
     this.reveal = 0;
+    this._revealTo = 0;   // where reveal is heading (tap toggles it on touch screens)
     this.lens = 0;
 
     this._mouse = { x: -999, y: -999 };    // CSS px within the canvas, origin top-left
@@ -171,7 +172,7 @@
   };
 
   DitherPortrait.prototype._bind = function () {
-    var self = this, c = this.canvas, hideTimer = 0;
+    var self = this, c = this.canvas, down = null;
 
     function setTarget(e) {
       var r = c.getBoundingClientRect();
@@ -187,14 +188,24 @@
     c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(e); });
     c.addEventListener('pointermove', function (e) { setTarget(e); if (self.lens > 0) self._loop(); });
     c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') self._fadeLens(0); });
-    // Touch / pen: a tap shows the lens for a moment
+    // Touch / pen: a tap shows the whole photo in colour and keeps it; another tap brings the dither back.
+    // A swipe is a scroll (the browser cancels the pointer), so it never toggles anything.
     c.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse') return;
-      self._mouse.x = -999;
-      show(e);
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(function () { self._fadeLens(0); }, 1600);
+      if (e.pointerType !== 'mouse') down = { x: e.clientX, y: e.clientY, t: Date.now() };
     });
+    c.addEventListener('pointerup', function (e) {
+      if (e.pointerType === 'mouse' || !down) return;
+      var moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y);
+      if (moved < 12 && Date.now() - down.t < 600) self.setReveal(self._revealTo ? 0 : 1);
+      down = null;
+    });
+    c.addEventListener('pointercancel', function () { down = null; });
+    // Back to the dither once the photo has scrolled away.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting && self._revealTo) self.setReveal(0);
+      }).observe(c);
+    }
 
     if ('ResizeObserver' in window) {
       new ResizeObserver(function () { self._resize(); self.render(); }).observe(c);
@@ -208,6 +219,17 @@
       gsap.to(this, { lens: to, duration: to ? 0.45 : 0.35, ease: to ? 'expo.out' : 'power2.in', overwrite: 'auto', onUpdate: function () { self._loop(); } });
     } else {
       this.lens = to; this._loop();
+    }
+  };
+
+  // Show the full colour photo (1) or the dither (0).
+  DitherPortrait.prototype.setReveal = function (to) {
+    var self = this;
+    this._revealTo = to;
+    if (window.gsap) {
+      gsap.to(this, { reveal: to, duration: to ? 0.5 : 0.4, ease: 'power2.inOut', overwrite: 'auto', onUpdate: function () { self.render(); } });
+    } else {
+      this.reveal = to; this.render();
     }
   };
 
