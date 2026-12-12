@@ -1,0 +1,12 @@
+---
+// Small white icons inside the black circles of the CV header.
+interface Props {
+  name: 'pin' | 'phone' | 'mail';
+}
+const { name } = Astro.props;
+---
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+  {name === 'pin' && <path d="M12 2.5a7 7 0 0 0-7 7c0 5.1 6.1 11.4 6.4 11.7a.8.8 0 0 0 1.2 0C12.9 20.9 19 14.6 19 9.5a7 7 0 0 0-7-7Zm0 9.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" />}
+  {name === 'phone' && <path d="M6.6 3.2c.5-.3 1.1-.2 1.5.2l2.3 2.6c.4.5.4 1.1.1 1.6l-1.2 1.8a12.3 12.3 0 0 0 5.3 5.3l1.8-1.2c.5-.3 1.2-.3 1.6.1l2.6 2.3c.4.4.5 1 .2 1.5l-1 1.7c-.5.8-1.4 1.2-2.3 1-7.2-1.4-11.5-5.7-12.9-12.9-.2-.9.2-1.8 1-2.3l1-.7Z" />}
+  {name === 'mail' && <path d="M3.5 5.5h17c.6 0 1 .4 1 1v11c0 .6-.4 1-1 1h-17c-.6 0-1-.4-1-1v-11c0-.6.4-1 1-1Zm.9 1.9v.3l7.6 5.2 7.6-5.2v-.3H4.4Zm15.2 2.5-7 4.8a1.1 1.1 0 0 1-1.2 0l-7-4.8v6.7h15.2V9.9Z" />}
+</svg>

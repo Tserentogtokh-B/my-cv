@@ -1,32 +1,20 @@
 ---
-// The printable CV (tserentogtokh.dev/cv.html). cv-mn.pdf and cv-en.pdf are printed from it: `npm run pdf`.
-// Sections are in src/components/cv/; the text comes from src/data/ (shared with the site).
+// The one-page CV (tserentogtokh.dev/cv.html). cv-mn.pdf and cv-en.pdf are printed from it: `npm run pdf`.
+// Layout: header, then a left sidebar and a right main column on one A4 sheet.
+// Text comes from src/data/ (CV-only text: src/data/cv.ts). Styles: public/assets/css/cv.css.
 import CvLayout from '../layouts/CvLayout.astro';
-import CvNav from '../components/cv/CvNav.astro';
-import CvHero from '../components/cv/CvHero.astro';
-import CvAbout from '../components/cv/CvAbout.astro';
-import CvExperience from '../components/cv/CvExperience.astro';
-import CvProjects from '../components/cv/CvProjects.astro';
-import CvAwards from '../components/cv/CvAwards.astro';
-import CvSkills from '../components/cv/CvSkills.astro';
-import CvContact from '../components/cv/CvContact.astro';
-import { profile } from '../data/profile';
+import CvToolbar from '../components/cv/CvToolbar.astro';
+import CvHeader from '../components/cv/CvHeader.astro';
+import CvMain from '../components/cv/CvMain.astro';
+import CvSidebar from '../components/cv/CvSidebar.astro';
 ---
 <CvLayout>
-  <CvNav />
-  <main id="main">
-    <CvHero />
-    <CvAbout />
-    <CvExperience />
-    <CvProjects />
-    <CvAwards />
-    <CvSkills />
-    <CvContact />
-  </main>
-  <footer>
-    <div class="wrap foot-in">
-      <span>© 2026 <span lang="mn">{profile.name.mn} · {profile.city.mn}</span><span lang="en">{profile.name.en} · {profile.city.en}</span></span>
-      <span><a href="#top"><span lang="mn">Дээш буцах ↑</span><span lang="en">Back to top ↑</span></a></span>
+  <CvToolbar />
+  <main class="sheet" id="cv">
+    <CvHeader />
+    <div class="cv-body">
+      <CvMain />
+      <CvSidebar />
     </div>
-  </footer>
+  </main>
 </CvLayout>

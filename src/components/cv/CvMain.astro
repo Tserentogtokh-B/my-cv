@@ -1,0 +1,69 @@
+---
+// Right (main) column: profile, experience, the first projects, education, certificates.
+// It comes first in the page source so that ATS systems and copy-paste read it first.
+import T from '../T.astro';
+import CvSection from './CvSection.astro';
+import CvEntry from './CvEntry.astro';
+import { jobs } from '../../data/experience';
+import { projects } from '../../data/projects';
+import { education, certificates } from '../../data/milestones';
+import { cvSummary, cvProjectCount } from '../../data/cv';
+import type { Text } from '../../data/types';
+
+/** Joins texts in both languages, skipping empty ones: join(', ', a, b) */
+const join = (sep: string, ...parts: (Text | undefined)[]): Text => {
+  const ps = parts.filter((p): p is Text => Boolean(p));
+  return { mn: ps.map((p) => p.mn).join(sep), en: ps.map((p) => p.en ?? p.mn).join(sep) };
+};
+
+const shown = projects.slice(0, cvProjectCount);
+// "Certificate" as an issuer adds nothing under a "Certificates" heading, so it is skipped there.
+const certs = certificates.filter((c) => c.onCv !== false);
+---
+<div class="cv-main">
+  <CvSection title={{ mn: 'Танилцуулга', en: 'Profile' }}>
+    <p class="cv-summary"><T text={cvSummary} /></p>
+  </CvSection>
+
+  <CvSection title={{ mn: 'Ажлын туршлага', en: 'Work experience' }}>
+    {jobs.map((job) => (
+      <CvEntry
+        title={job.cv?.role ?? job.role}
+        date={{ mn: job.dates }}
+        subtitle={join(' · ', join(', ', job.cv?.org ?? job.org, job.place), job.subrole?.title)}
+        bullets={job.cv?.bullets ?? job.bullets}
+      />
+    ))}
+  </CvSection>
+
+  <CvSection title={{ mn: 'Төслүүд', en: 'Projects' }}>
+    {shown.map((p) => (
+      <CvEntry
+        title={p.title}
+        date={p.year ? { mn: p.year } : undefined}
+        subtitle={{ mn: (p.cv?.stack ?? p.tags).join(' · ') }}
+        bullets={p.cv?.bullets ?? []}
+        link={p.live ? { href: p.live, label: { mn: 'Сайт', en: 'Live' } } : p.source ? { href: p.source, label: { mn: 'GitHub' } } : undefined}
+      />
+    ))}
+  </CvSection>
+
+  <CvSection title={{ mn: 'Боловсрол', en: 'Education' }}>
+    <CvEntry
+      title={education.degree}
+      date={education.years}
+      subtitle={education.school}
+      bullets={[join(' · ', { mn: education.gpa }, education.note)]}
+    />
+  </CvSection>
+
+  <CvSection title={{ mn: 'Сертификат', en: 'Certificates' }}>
+    {certs.map((c) => (
+      <CvEntry
+        title={c.title}
+        date={c.inProgress ? { mn: `${c.date} одоог хүртэл`, en: `${c.date} present` } : { mn: c.date.slice(0, 4) }}
+        subtitle={c.issuer.en === 'Certificate' ? undefined : c.issuer}
+      />
+    ))}
+  </CvSection>
+</div>

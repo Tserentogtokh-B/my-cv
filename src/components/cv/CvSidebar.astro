@@ -1,0 +1,47 @@
+---
+// Left column: links, skills, languages, awards, interests.
+import T from '../T.astro';
+import CvSection from './CvSection.astro';
+import { profile } from '../../data/profile';
+import { awards } from '../../data/milestones';
+import { cvSkills, cvLanguages, cvInterests } from '../../data/cv';
+
+const host = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+<aside class="cv-side">
+  <CvSection title={{ mn: 'Холбоос', en: 'Links' }}>
+    <dl class="cv-links">
+      <dt>Portfolio</dt><dd><a href={profile.url}>{host(profile.url)}</a></dd>
+      <dt>GitHub</dt><dd><a href={profile.github}>{profile.githubShort}</a></dd>
+    </dl>
+  </CvSection>
+
+  <CvSection title={{ mn: 'Ур чадвар', en: 'Skills' }}>
+    <dl class="cv-skills">
+      {cvSkills.map((s) => <><dt><T text={s.group} /></dt><dd>{s.items}</dd></>)}
+    </dl>
+  </CvSection>
+
+  <CvSection title={{ mn: 'Хэлний мэдлэг', en: 'Languages' }}>
+    <ul class="cv-langs">
+      {cvLanguages.map((l) => (
+        <li>
+          <span class="name"><T text={l.name} /> <span class="lvl">· <T text={l.note} /></span></span>
+          <span class="bar" aria-hidden="true"><i style={`width:${Math.round(l.level * 100)}%`}></i></span>
+        </li>
+      ))}
+    </ul>
+  </CvSection>
+
+  <CvSection title={{ mn: 'Шагнал, тэтгэлэг', en: 'Awards' }}>
+    <ul class="cv-list">
+      {awards.map((a) => <li><span class="t"><T text={a.title} /></span><span class="d"><T text={a.date} /></span></li>)}
+    </ul>
+  </CvSection>
+
+  {cvInterests.mn && (
+    <CvSection title={{ mn: 'Сонирхол', en: 'Interests' }}>
+      <p class="cv-interests"><T text={cvInterests} /></p>
+    </CvSection>
+  )}
+</aside>

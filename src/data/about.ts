@@ -41,23 +41,3 @@ export const aboutText: { mn: string[]; en: string[] } = {
     "Professionally, what interests me most is <strong>machine learning</strong> and algorithmic problem solving. I like digging into things I don't know yet and solving hard problems. I want to work on large projects and grow together with a new team.",
   ],
 };
-
-// ── CV page ─────────────────────────────────────────────────
-
-export const cvTitle: Text = { mn: 'Backend хөгжүүлэгч · Машин сургалт', en: 'Backend Developer · Machine Learning' };
-
-export const cvLead: Text = {
-  mn: '<strong>Rookie Systems</strong>-д backend, fullstack болон машин сургалтын чиглэлээр ажиллаж байсан, МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. Machine learning, web development, computer vision-ий бодит төслүүд хэрэгжүүлж байсан.',
-  en: 'Final-year Computer Science student at NUM who has worked on backend, full-stack and machine-learning projects at <strong>Rookie Systems</strong>. I have delivered real projects in machine learning, web development and computer vision.',
-};
-
-export const cvAbout: { mn: string[]; en: string[] } = {
-  mn: [
-    'Би <strong>компьютерын ухааны</strong> чиглэлээр суралцаж буй, <strong>бүтэн цагаар ажиллах боломжтой</strong> 4-р түвшний оюутан. Ирэх хавар төгсөх бөгөөд бакалаврын судалгааны ажлаас өөр хичээлгүй. Rookie Systems-д backend хөгжүүлэгчээр ажиллаж, веб систем, eKYC өгөгдөл, машин сургалтын загвар дээр ажилласан.',
-    'Мэргэжлийн хүрээнд <strong>машин сургалт</strong>, алгоритмын бодлого бодох сонирхолтой; шинэ зүйл сурах, асуудал шийдвэрлэх дуртай. Багаар ажиллах чадвартай, харилцааны соёлтой. Бодит төслүүд дээр ажиллаж илүү их зүйл суралцах, найрсаг хамт олонтой болж, хамтдаа өсөн дэвжих хүсэл эрмэлзэлтэй.',
-  ],
-  en: [
-    "I'm a final-year <strong>Computer Science</strong> student, <strong>available for full-time work</strong>. I graduate next spring and only my bachelor's thesis remains. At Rookie Systems I worked as a backend developer on a customer-facing web system, eKYC data and machine-learning models.",
-    "I'm most interested in <strong>machine learning</strong> and algorithmic problem solving, and I enjoy learning new things and solving hard problems. I work well in a team and communicate clearly. I want to keep growing on real products alongside a friendly, experienced team.",
-  ],
-};

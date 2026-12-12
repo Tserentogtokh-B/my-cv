@@ -1,0 +1,11 @@
+---
+// Bar above the sheet on screen (hidden when printing): back to the site, language, PDF download.
+import { cvFileName } from '../../data/cv';
+---
+<nav class="cv-toolbar" aria-label="CV">
+  <a class="tb-btn" href="./"><span aria-hidden="true">←</span> Portfolio</a>
+  <div class="tb-right">
+    <button class="tb-btn" id="langBtn" type="button" aria-label="Switch to English"><span lang="mn">EN</span><span lang="en">МН</span></button>
+    <a class="tb-btn tb-dark" data-cv href="cv-mn.pdf" download={cvFileName('mn')}><span lang="mn">PDF татах</span><span lang="en">Download PDF</span> ↓</a>
+  </div>
+</nav>

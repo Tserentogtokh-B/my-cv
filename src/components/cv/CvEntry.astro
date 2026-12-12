@@ -1,0 +1,23 @@
+---
+// One timeline entry (job, project, degree): ring marker, title | date, grey subtitle, bullets.
+import T from '../T.astro';
+import type { Text } from '../../data/types';
+
+interface Props {
+  title: Text;
+  date?: Text;
+  subtitle?: Text;
+  bullets?: Text[];
+  /** Optional link shown at the right of the title line (clickable in the PDF). */
+  link?: { href: string; label: Text };
+}
+const { title, date, subtitle, bullets = [], link } = Astro.props;
+---
+<article class="cv-entry">
+  <h3 class="cv-entry-title">
+    <span class="t"><T text={title} /></span>{date && <span class="d"><T text={date} /></span>}
+    {link && <a class="cv-link" href={link.href}><T text={link.label} /> ↗</a>}
+  </h3>
+  {subtitle && <p class="cv-entry-sub"><T text={subtitle} /></p>}
+  {bullets.length > 0 && <ul class="cv-bullets">{bullets.map((b) => <li><T text={b} /></li>)}</ul>}
+</article>

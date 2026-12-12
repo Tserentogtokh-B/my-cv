@@ -22,14 +22,6 @@ export const siteFacts: Fact[] = [
   { value: '3', suffix: { mn: 'сар', en: 'mo' }, label: { mn: 'Rookie Systems компанид ажилласан', en: 'Worked at Rookie Systems' } },
 ];
 
-/** CV хуудас / the CV page. */
-export const cvFacts: Fact[] = [
-  { value: '3', suffix: { mn: 'сар', en: 'mo' }, label: { mn: 'Rookie Systems-д backend / ML', en: 'Backend & ML at Rookie Systems' } },
-  { value: '3.6', suffix: { mn: '/4.0' }, label: { mn: 'Голч дүн (GPA), МУИС', en: 'GPA at NUM' } },
-  { value: '3', label: { mn: 'Тэтгэлэг — Голомт банк, Teso, MCS', en: 'Scholarships — Golomt Bank, Teso, MCS' } },
-  { value: '5', label: { mn: 'AI, ML, computer vision төсөл', en: 'AI, ML & computer vision projects' } },
-];
-
 /** Гүйдэг мөр / the ticker. `title` is bold, `note` is grey. */
 export const ticker: { title: Text; note: Text }[] = [
   { title: { mn: 'Rookie Systems' }, note: { mn: 'Backend · ML · 2026', en: 'Backend · ML · 2026' } },

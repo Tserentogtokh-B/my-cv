@@ -9,8 +9,6 @@ import type { Text } from './types';
 export type Job = {
   /** Company or organisation. */
   org: Text;
-  /** Two letters for the CV logo square. */
-  logo?: string;
   role: Text;
   dates: string;
   /** Short line under the title on the site, e.g. "Web development · Machine learning". */
@@ -21,12 +19,10 @@ export type Job = {
   /** An extra role at the same place, e.g. an internship. */
   subrole?: { title: Text; dates: string };
   tags: Text[];
+  /** CV wording, where it differs from the site. `bullets: []` shows the title line only. */
   cv?: {
-    /** Show as one compact line on the CV instead of a full card. */
-    compact?: boolean;
     org?: Text;
     role?: Text;
-    focus?: Text;
     bullets?: Text[];
   };
 };
@@ -34,7 +30,6 @@ export type Job = {
 export const jobs: Job[] = [
   {
     org: { mn: 'Rookie Systems LLC' },
-    logo: 'RS',
     role: { mn: 'Backend хөгжүүлэгч', en: 'Backend Developer' },
     dates: '2026.06 – 2026.09',
     focus: { mn: 'Вэб хөгжүүлэлт · Машин сургалт', en: 'Web development · Machine learning' },
@@ -50,14 +45,12 @@ export const jobs: Job[] = [
       { mn: 'Backend' }, { mn: 'Fullstack' }, { mn: 'eKYC' },
       { mn: 'Өгөгдөл бэлтгэл', en: 'Data preparation' },
       { mn: 'Machine Learning' },
-      { mn: 'Багийн удирдлага', en: 'Team lead' },
     ],
     cv: {
-      focus: { mn: 'Fullstack хөгжүүлэлт · Машин сургалтын инженерчлэл', en: 'Full-stack development · Machine-learning engineering' },
       bullets: [
-        { mn: 'Байгууллагын хэрэглэгчидтэй харилцах <strong>веб систем</strong> дээр fullstack хөгжүүлэгчийн үүрэг гүйцэтгэсэн', en: "Worked as a full-stack developer on the company's customer-facing <strong>web system</strong>" },
-        { mn: '<strong>eKYC</strong> (цахимаар таньж баталгаажуулах) систем дээр өгөгдөл бэлтгэх, цэвэрлэх ажил хийсэн', en: 'Prepared and cleaned data for an <strong>eKYC</strong> identity-verification system' },
-        { mn: 'Бусад төсөлд өгөгдөл бэлтгэж, <strong>машин сургалтын загвар</strong> сургасан', en: 'Built datasets and trained <strong>machine-learning models</strong> for other projects' },
+        { mn: 'Үйлчлүүлэгчийн вэб системийн frontend, backend хэсгийг хөгжүүлсэн', en: 'Built front-end and back-end features of the customer-facing web system' },
+        { mn: 'Царай таних <strong>eKYC</strong> системийн өгөгдлийг цэвэрлэж, бэлтгэсэн', en: 'Cleaned and prepared data for a face-based <strong>eKYC</strong> verification system' },
+        { mn: 'Дотоод төслүүдэд өгөгдөл бэлтгэж, <strong>ML загвар</strong> сургасан', en: 'Prepared datasets and trained <strong>ML models</strong> for internal projects' },
       ],
     },
   },
@@ -69,10 +62,6 @@ export const jobs: Job[] = [
       { mn: 'Хиймэл оюун ухааны олимпиадад оролцсон сурагчдад зөвлөх багшаар ажилласан', en: 'Worked as a mentor for students competing in the national AI olympiad' },
     ],
     tags: [{ mn: 'AI' }, { mn: 'Зөвлөх', en: 'Mentoring' }, { mn: 'Сертификат', en: 'Certificate' }],
-    cv: {
-      compact: true,
-      org: { mn: 'Хиймэл Оюун Ухааны Улсын Олимпиад', en: 'National Artificial Intelligence Olympiad (Mongolia)' },
-      role: { mn: 'Зөвлөх багш', en: 'Mentor — advised competing students' },
-    },
+    cv: { bullets: [] },
   },
 ];

@@ -1,0 +1,29 @@
+---
+// CV header: round photo, name (first word light, the rest bold), headline, contact column.
+import T from '../T.astro';
+import CvIcon from './CvIcon.astro';
+import { profile } from '../../data/profile';
+import { cvHeadline, cvShowPhoto } from '../../data/cv';
+
+const split = (s: string) => {
+  const [first, ...rest] = s.split(' ');
+  return { first, last: rest.join(' ') };
+};
+const mn = split(profile.name.mn);
+const en = split(profile.name.en ?? profile.name.mn);
+---
+<header class={cvShowPhoto ? 'cv-head' : 'cv-head no-photo'}>
+  {cvShowPhoto && <img class="cv-photo" src="assets/avatar.jpg" width="480" height="480" alt="" />}
+  <div class="cv-id">
+    <h1 class="cv-name">
+      <span lang="mn"><span class="first">{mn.first}</span> <span class="last">{mn.last}</span></span>
+      <span lang="en"><span class="first">{en.first}</span> <span class="last">{en.last}</span></span>
+    </h1>
+    <p class="cv-headline"><T text={cvHeadline} /></p>
+  </div>
+  <ul class="cv-contact">
+    <li><span class="ic"><CvIcon name="pin" /></span><span><span lang="mn">{profile.city.mn}, Монгол Улс</span><span lang="en">{profile.city.en}, Mongolia</span></span></li>
+    <li><span class="ic"><CvIcon name="phone" /></span><span>{profile.phones.map((p, i) => <>{i > 0 && <br />}<a href={`tel:${p.tel}`}>{p.long}</a></>)}</span></li>
+    <li><span class="ic"><CvIcon name="mail" /></span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+  </ul>
+</header>

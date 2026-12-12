@@ -47,7 +47,10 @@
     document.title = TITLES[next];
     var btn = $('#langBtn');
     if (btn) btn.setAttribute('aria-label', next === 'mn' ? 'Switch to English' : 'Монгол хэл рүү шилжих');
-    $$('[data-cv]').forEach(function (a) { a.href = 'cv-' + next + '.pdf'; });
+    $$('[data-cv]').forEach(function (a) {
+      a.href = 'cv-' + next + '.pdf';
+      a.setAttribute('download', 'Tserentogtokh_Batbayar_CV_' + next.toUpperCase() + '.pdf');
+    });
     if (save) {
       try { localStorage.setItem('lang', next); } catch (e) {}
       var url = new URL(location.href);

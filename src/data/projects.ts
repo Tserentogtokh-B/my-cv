@@ -5,9 +5,9 @@
 // Шинэ төсөл нэмэх: доорх блокуудын нэгийг хуулаад агуулгыг нь соль.
 // Зургаа public/assets/projects/ руу .webp хэлбэрээр (1200–1440px өргөн) хийнэ.
 //
-// featured: true  → сайт дээр том карт (MFIS, Belchika шиг)
+// featured: true  → сайт дээр том карт
 // featured: false → сайт дээр жижиг карт
-// `cv` holds the wording used on the printable CV, where it differs from the site.
+// `cv` → CV дээрх товч 2 мөр. CV эхний 4 төслийг хэвлэнэ (src/data/cv.ts).
 // ─────────────────────────────────────────────────────────────
 import type { Text } from './types';
 
@@ -34,13 +34,13 @@ export type Project = {
   /** Shown on big cards and on the CV. */
   bullets?: Text[];
   tags: string[];
+  /**
+   * CV: the first projects in this list are printed (how many: src/data/cv.ts → cvProjectCount).
+   * Each shows its title, a tech line (`stack`, or `tags` when left out) and these short bullets.
+   */
   cv?: {
-    title?: Text;
-    desc?: Text;
-    bullets?: Text[];
-    tags?: string[];
-    /** Address printed on the PDF. Defaults to the live or GitHub link. */
-    url?: string;
+    bullets: Text[];
+    stack?: string[];
   };
 };
 
@@ -66,14 +66,10 @@ export const projects: Project[] = [
     ],
     tags: ['Python', 'Django', 'PostGIS', 'Next.js', 'Earth Engine', 'XGBoost', 'Docker'],
     cv: {
-      desc: {
-        mn: 'Хиймэл дагуулын зураг, ГМС, машин сургалтаар ойн нөөц, өөрчлөлт, түймрийн эрсдлийг шинжлэх геоорон зайн самбар (FOREST200 хичээлийн төсөл).',
-        en: 'A geospatial dashboard that tracks forest cover, change and fire risk from satellite imagery, GIS and machine learning (FOREST200 course project).',
-      },
+      stack: ['Django', 'PostGIS', 'Next.js', 'XGBoost', 'Earth Engine', 'Docker'],
       bullets: [
-        { mn: 'Ой/ой бус зураглал — Random Forest, 10 км блок CV; 659 лавлах цэгээр шалгасан нарийвчлал <strong>92.1%</strong>', en: 'Forest/non-forest map — Random Forest with 10 km spatial block CV; <strong>92.1%</strong> accuracy on 659 reference points' },
-        { mn: 'Түймрийн эрсдэл (XGBoost), биомасс, өөрчлөлт илрүүлэлт; NASA FIRMS-ийн галын мэдээ 15 мин тутам', en: 'Fire risk (XGBoost), biomass and change detection; live NASA FIRMS fire data every 15 min' },
-        { mn: 'Django REST + PostGIS API, Next.js + MapLibre самбар, Docker, CI', en: 'Django REST + PostGIS API, Next.js + MapLibre front end, Docker, CI' },
+        { mn: 'Random Forest ойн зураглал: 659 лавлах цэгт <strong>92.1%</strong> нарийвчлал', en: 'Random Forest forest map: <strong>92.1%</strong> accuracy on 659 reference points' },
+        { mn: 'XGBoost түймрийн эрсдэлийн загвар; NASA FIRMS мэдээ 15 мин тутам', en: 'XGBoost fire-risk model; live NASA FIRMS fire data every 15 min' },
       ],
     },
   },
@@ -98,16 +94,11 @@ export const projects: Project[] = [
     ],
     tags: ['Next.js 15', 'TypeScript', 'PostgreSQL', 'Tailwind v4', 'QPay', 'Playwright', 'Docker'],
     cv: {
-      desc: {
-        mn: 'Улаанбаатарын амттаны газрын хоёр хэлтэй сайт: меню, онлайн урьдчилсан захиалга, QPay төлбөр, ажилтны самбар. Azure VM дээр ажиллаж байна.',
-        en: 'A bilingual site for an Ulaanbaatar dessert shop: menu, online pre-orders with QPay payment and a staff dashboard. Running on an Azure VM.',
-      },
+      stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'QPay', 'Docker', 'Azure'],
       bullets: [
-        { mn: 'Авах цаг сагснаас хамаарна: хайлдаг амттанд яг 15 минутын цаг, бусдад 30 минутын цонх', en: 'Pickup times depend on the cart: exact 15-minute slots for anything that melts, 30-minute windows for the rest' },
-        { mn: 'Салбарын багтаамжийг <strong>Postgres advisory lock</strong>-оор хянана — зэрэг захиалга хэтрэхгүй', en: "Branch capacity enforced with a <strong>Postgres advisory lock</strong>, so concurrent checkouts can't overbook" },
+        { mn: 'QPay төлбөр, И-баримт, ажилтны самбартай онлайн захиалга', en: 'Online pre-orders with QPay, e-barimt receipts and a role-based staff panel' },
+        { mn: '<strong>Postgres advisory lock</strong> 15 минутын авах цагийг хэтрэхээс сэргийлнэ', en: '<strong>Postgres advisory locks</strong> prevent overbooking of 15-minute pickup slots' },
       ],
-      tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'QPay', 'Docker'],
-      url: 'belchika.4-194-28-157.sslip.io',
     },
   },
   {
@@ -122,14 +113,9 @@ export const projects: Project[] = [
     },
     tags: ['Python', 'Pygame', 'OpenCV', 'MediaPipe'],
     cv: {
-      title: { mn: 'Хонио хашцгаая', en: 'Herd the Sheep <span class="alt">· Хонио хашцгаая</span>' },
-      desc: {
-        mn: 'Камерын өмнө долоовор хуруугаа хөдөлгөж тоглодог хонь хашаалах тоглоом. Тоглогч AI агенттай уралдаж, хониндоо хашаандаа түрүүлж оруулна.',
-        en: 'A sheep-herding game you play by moving your index finger in front of a webcam, racing an AI agent to fill your pen first.',
-      },
       bullets: [
-        { mn: 'MediaPipe-аар хурууны байрлалыг бодит хугацаанд мөрдөж, малчны хөдөлгөөн болгоно', en: "Tracks the index finger in real time with MediaPipe and maps it to the shepherd's movement" },
-        { mn: 'AI агент кадр бүрт Манхэттэн зайгаар хамгийн ойр хонийг сонгож, түүн рүү чиглэнэ', en: 'The AI agent picks the nearest sheep by Manhattan distance every tick and steers toward it' },
+        { mn: 'MediaPipe хурууг бодит хугацаанд мөрдөж, тоглогчийг удирдана', en: "MediaPipe tracks the player's finger in real time to steer the shepherd" },
+        { mn: 'AI өрсөлдөгч хамгийн ойр хонийг богино замын хайлтаар хөөнө', en: 'An AI rival chases the nearest sheep using shortest-path search' },
       ],
     },
   },
@@ -145,13 +131,9 @@ export const projects: Project[] = [
     },
     tags: ['Python', 'Pygame', 'MAPF', 'FSM'],
     cv: {
-      desc: {
-        mn: 'Олон робот хамтран захиалга гүйцэтгэх агуулахын симуляц. Роботууд мөргөлдөхгүйгээр замаа төлөвлөж, цэнэг багасахад өөрөө цэнэглэгч рүү буцна.',
-        en: 'A simulation where a robot fleet fulfils warehouse orders, planning collision-free routes and heading back to charge when batteries run low.',
-      },
       bullets: [
-        { mn: 'Олон агентын зам төлөвлөлт (MAPF) — мөргөлдөөн, түгжрэлээс сэргийлж замаа дахин тооцоолно', en: 'Multi-agent pathfinding (MAPF) with live re-routing to avoid collisions and deadlocks' },
-        { mn: 'Сул роботод даалгавар хуваарилах; робот бүр төлөвийн машинаар (FSM) ажиллана', en: 'Dispatches tasks to idle robots; each robot runs its own finite state machine' },
+        { mn: 'MAPF зам төлөвлөлт: роботууд мөргөлдөөн, түгжрэлээс зайлсхийнэ', en: 'MAPF path planning re-routes robots around collisions and deadlocks' },
+        { mn: 'Сул роботод даалгавар хуваарилна; робот бүр FSM-ээр ажиллана', en: 'Idle robots get tasks; each runs a state machine and returns to charge' },
       ],
     },
   },
@@ -167,13 +149,9 @@ export const projects: Project[] = [
     },
     tags: ['Python', 'Pygame', 'Dijkstra'],
     cv: {
-      desc: {
-        mn: 'Аркад маягийн ухах тоглоомыг эхнээс нь бичсэн. Элс ухаж алт цуглуулна; доороос нь ухвал алт унаж, мангасыг дарж болно.',
-        en: 'An arcade-style digging game written from scratch: tunnel through sand, collect gold, and drop falling gold on the monsters chasing you.',
-      },
       bullets: [
-        { mn: 'Мангасууд кадр бүрт Dijkstra-аар тоглогч хүртэлх хамгийн богино замыг дахин олно', en: 'Monsters re-run Dijkstra every frame to find the shortest path to the player' },
-        { mn: 'Сетка дээрх таталцал, мөргөлдөөн, дахин төрөх хугацаа', en: 'Grid physics: gravity, crush collisions and respawn timers' },
+        { mn: 'Мангасууд кадр бүрт Dijkstra-аар тоглогч хүртэлх хамгийн богино замыг олно', en: 'Monsters re-run Dijkstra every frame to find the shortest path to the player' },
+        { mn: 'Сүлжээн дээрх таталцал, мөргөлдөөн, дахин төрөх хугацааг эхнээс нь бичсэн', en: 'Grid physics written from scratch: gravity, crush collisions and respawn timers' },
       ],
     },
   },

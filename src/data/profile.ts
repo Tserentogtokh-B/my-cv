@@ -20,9 +20,9 @@ export const profile = {
 };
 
 export type QuickFact =
-  | { label: Text; value: Text; ok?: boolean; cvValue?: Text }
+  | { label: Text; value: Text; ok?: boolean }
   | 'phone' // filled in from `profile.phones`
-  | 'email'; // filled in from `profile.email` (the CV leaves it out)
+  | 'email'; // filled in from `profile.email`
 
 /** "Миний тухай" хэсгийн жагсаалт / the quick-facts list next to "About". */
 export const quickFacts: QuickFact[] = [
@@ -32,7 +32,6 @@ export const quickFacts: QuickFact[] = [
   {
     label: { mn: 'Байршил', en: 'Location' },
     value: { mn: 'Баянгол дүүрэг, Улаанбаатар', en: 'Bayangol, Ulaanbaatar' },
-    cvValue: { mn: 'Баянгол дүүрэг, УБ', en: 'Bayangol, Ulaanbaatar' },
   },
   'phone',
   'email',

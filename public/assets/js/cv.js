@@ -1,17 +1,16 @@
-// Behaviour of the printable CV page (cv.html): language switch, copy email, nav border, fade-in.
+// CV page (cv.html): language switch, PDF link per language, fit the A4 sheet on small screens.
 (function () {
   var root = document.documentElement;
-  var TITLES = {
-    mn: 'Батбаяр Цэрэнтогтох — CV',
-    en: 'Tserentogtokh Batbayar — CV'
-  };
+  var btn = document.getElementById('langBtn');
 
   function setLang(lang, save) {
     root.setAttribute('data-lang', lang);
     root.lang = lang;
-    document.title = TITLES[lang];
-    document.getElementById('langBtn').setAttribute('aria-label', lang === 'mn' ? 'Switch to English' : 'Монгол хэл рүү шилжих');
-    document.querySelectorAll('[data-cv]').forEach(function (a) { a.href = 'cv-' + lang + '.pdf'; });
+    btn.setAttribute('aria-label', lang === 'mn' ? 'Switch to English' : 'Монгол хэл рүү шилжих');
+    document.querySelectorAll('[data-cv]').forEach(function (a) {
+      a.href = 'cv-' + lang + '.pdf';
+      a.setAttribute('download', 'Tserentogtokh_Batbayar_CV_' + lang.toUpperCase() + '.pdf');
+    });
     if (save) {
       try { localStorage.setItem('lang', lang); } catch (e) {}
       var url = new URL(location.href);
@@ -20,44 +19,20 @@
     }
   }
   setLang(root.getAttribute('data-lang') || 'mn', false);
-
-  document.getElementById('langBtn').addEventListener('click', function () {
+  btn.addEventListener('click', function () {
     setLang(root.getAttribute('data-lang') === 'mn' ? 'en' : 'mn', true);
   });
 
-  // Copy email (the address is in the button's data-email)
-  var copyBtn = document.getElementById('copyEmail');
-  var email = copyBtn.getAttribute('data-email');
-  copyBtn.addEventListener('click', function () {
-    var done = function () {
-      copyBtn.classList.add('copied');
-      setTimeout(function () { copyBtn.classList.remove('copied'); }, 1800);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(done, function () { location.href = 'mailto:' + email; });
-    } else {
-      location.href = 'mailto:' + email;
-    }
-  });
-
-  // Nav border once the page scrolls
-  var nav = document.getElementById('nav');
-  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Fade sections in as they scroll into view
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('in'); });
+  // Phones: zoom the fixed-size A4 sheet down to the screen width instead of reflowing it.
+  // (CSS zoom also shrinks the layout box, so the page never scrolls sideways.)
+  var sheet = document.getElementById('cv');
+  var A4 = 793.7; // 210 mm in CSS pixels
+  function fit() {
+    var k = Math.min(1, (document.documentElement.clientWidth - 16) / A4);
+    sheet.style.zoom = k < 1 ? String(k) : '';
   }
-  // Printing (Ctrl+P) shows everything, even sections not yet scrolled to
-  window.addEventListener('beforeprint', function () { items.forEach(function (el) { el.classList.add('in'); }); });
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('beforeprint', function () { sheet.style.zoom = ''; });
+  window.addEventListener('afterprint', fit);
 })();

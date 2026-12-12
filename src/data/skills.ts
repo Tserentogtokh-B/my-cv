@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
-// Ур чадвар. Сайт болон CV тус тусдаа жагсаалттай (CV дээр арай дэлгэрэнгүй).
-// Skills. The site and the CV each have their own list.
+// Сайтын "Ур чадвар, хэрэгсэл" хэсэг. CV-ийн ур чадвар → src/data/cv.ts.
+// Skills shown on the site. The CV has its own short list in cv.ts.
 // ─────────────────────────────────────────────────────────────
 import type { Text } from './types';
 
@@ -74,73 +74,5 @@ export const siteSkills: (SkillGroup & { dots: string[] })[] = [
       s('Аялал, ууланд алхах', 'Travel & hiking'), s('Визуал контент', 'Visual content'), s('Ном унших', 'Reading'),
     ],
     dots: ['orange', 'pink'],
-  },
-];
-
-/** CV. `icon` is the small symbol before the group name; `wide` spans two columns. */
-export const cvSkills: (SkillGroup & { icon: string; wide?: boolean })[] = [
-  {
-    icon: '</>',
-    name: s('Програмчлалын хэл', 'Programming languages'),
-    items: [s('C / C++'), s('JavaScript'), s('HTML / CSS'), s('SQL'), s('Python'), s('TypeScript'), s('Java')],
-  },
-  {
-    icon: '⇄',
-    name: s('Backend, веб', 'Backend & web'),
-    items: [
-      s('PostgreSQL'), s('PostGIS'), s('Django / DRF'), s('FastAPI'), s('Flask'), s('Celery'), s('React / Next.js'),
-      s('Өгөгдлийн сан', 'Database design'), s('JSON Web Token (JWT)'), s('TCP/IP'), s('Веб тест', 'Web testing'),
-      s('Вебсайт оновчлол', 'Website optimization'), s('Вебсайтын шинжилгээ', 'Web analytics'),
-    ],
-  },
-  {
-    icon: '◎',
-    name: s('Машин сургалт, өгөгдөл', 'ML & data'),
-    items: [
-      s('Машин сургалт', 'Machine learning'), s('ML алгоритм', 'ML algorithms'), s('XGBoost · Random Forest'), s('Google Earth Engine'),
-      s('ГМС, зайнаас тандан судлал', 'GIS & remote sensing'), s('OpenCV'), s('MediaPipe'),
-      s('Өгөгдөл бэлтгэх, цэвэрлэх', 'Data preparation & cleaning'), s('Өгөгдлийн шинжилгээ', 'Data analysis'), s('Өгөгдөл дүрслэл', 'Data visualization'),
-    ],
-  },
-  {
-    icon: '∑',
-    name: s('Алгоритм, математик', 'Algorithms & math'),
-    items: [
-      s('Өгөгдлийн бүтэц, алгоритм', 'Data structures & algorithms'), s('A* · Dijkstra · Minimax'), s('Multi-agent pathfinding'),
-      s('Статистик', 'Statistics'), s('Магадлалын онол', 'Probability theory'), s('Математик загварчлал', 'Mathematical modeling'),
-    ],
-  },
-  {
-    icon: '▤',
-    name: s('Хэрэгсэл, оффис', 'Tools & office'),
-    items: [
-      s('Git & GitHub'), s('Docker'), s('GitHub Actions CI'), s('Pygame'), s('Tkinter'), s('PowerPoint'), s('Excel'), s('Word'),
-      s('AI хэрэгслийг зохистой ашиглах', 'Responsible use of AI tools'),
-    ],
-  },
-  {
-    icon: 'Aa',
-    name: s('Гадаад хэл', 'Languages'),
-    items: [s('Монгол', 'Mongolian'), s('Англи', 'English')],
-    levels: [s('Эх хэл', 'Native'), s('Ахисан дунд шат', 'Upper-intermediate')],
-  },
-  {
-    icon: '✦',
-    wide: true,
-    name: s('Хувийн ур чадвар', 'Soft skills'),
-    items: [
-      s('Үйлчлүүлэгчтэй харилцах', 'Client communication'), s('Асуудал шийдвэрлэх', 'Problem solving'), s('Багаар ажиллах', 'Teamwork'),
-      s('Баг хамт олонтой харилцах', 'Team communication'), s('Харилцааны чадвар', 'Communication'), s('Анхааралтай сонсох', 'Active listening'),
-      s('Ярих, илтгэх', 'Public speaking'), s('Тайлан бэлтгэх', 'Report writing'), s('Цагийн менежмент', 'Time management'),
-      s('Дасан зохицох', 'Adaptability'), s('Эерэг хандлага', 'Positive attitude'),
-    ],
-  },
-  {
-    icon: '♡',
-    name: s('Сонирхол, спорт', 'Interests & sports'),
-    items: [
-      s('AI / ML'), s('Сагсан бөмбөг', 'Basketball'), s('Гар бөмбөг', 'Volleyball'), s('Шатар', 'Chess'), s('Визуал контент', 'Visual content'),
-      s('Аялал', 'Travel'), s('Ууланд алхах', 'Hiking'), s('Ном унших', 'Reading'),
-    ],
   },
 ];

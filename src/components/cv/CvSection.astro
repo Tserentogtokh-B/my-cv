@@ -1,0 +1,14 @@
+---
+// A CV section: spaced capital heading with a rule under it, then its content.
+import T from '../T.astro';
+import type { Text } from '../../data/types';
+
+interface Props {
+  title: Text;
+}
+const { title } = Astro.props;
+---
+<section class="cv-sec">
+  <h2 class="cv-h"><T text={title} /></h2>
+  <slot />
+</section>
