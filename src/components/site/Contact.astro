@@ -1,7 +1,6 @@
 ---
 // Contact: big changing word, slide-to-reveal email, phone/GitHub/CV buttons.
 import { profile } from '../../data/profile';
-import { cvFileName } from '../../data/cv';
 ---
 <section class="contact" id="contact">
   <div class="wrap">
@@ -40,9 +39,7 @@ import { cvFileName } from '../../data/cv';
       </p>
       <div class="contact-row">
         {profile.phones.map((p) => <a class="pill magnetic" href={`tel:${p.tel}`}>{p.long}</a>)}
-        <a class="pill magnetic" href={profile.github} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github" /></svg>GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
-        <a class="pill pill--dark magnetic" data-cv href="cv-mn.pdf" download={cvFileName('mn')}><span lang="mn">CV татах</span><span lang="en">Download CV</span><svg aria-hidden="true"><use href="#i-down" /></svg></a>
-      </div>
+        <a class="pill magnetic" href={profile.github} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github" /></svg>GitHub<svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>      </div>
       <p class="print-email">{profile.email} · {profile.phones[0].long} · {profile.githubShort}</p>
     </div>
   </div>

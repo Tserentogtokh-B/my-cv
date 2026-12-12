@@ -1,7 +1,6 @@
 ---
 import T from '../T.astro';
 import { profile } from '../../data/profile';
-import { cvFileName } from '../../data/cv';
 ---
 <a class="skip" href="#main"><span lang="mn">Үндсэн агуулга руу шилжих</span><span lang="en">Skip to content</span></a>
 <header class="header" id="header">
@@ -14,9 +13,10 @@ import { cvFileName } from '../../data/cv';
       <a class="nav-link" href="#work" data-intro><span lang="mn">Төслүүд</span><span lang="en">Work</span></a>
       <a class="nav-link" href="#about" data-intro><span lang="mn">Миний тухай</span><span lang="en">About</span></a>
       <a class="nav-link" href={profile.github} target="_blank" rel="noopener" data-intro>GitHub</a>
-      <a class="pill cv-btn" data-cv href="cv-mn.pdf" download={cvFileName('mn')} data-intro>
+      <!-- The only CV button on the site: opens the CV page (which has the PDF download). -->
+      <a class="pill cv-btn" data-cv-page href="cv.html" data-intro>
         CV
-        <svg aria-hidden="true"><use href="#i-down" /></svg>
+        <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg>
       </a>
       <button class="lang-btn" id="langBtn" type="button" data-intro aria-label="Switch to English">
         <span lang="mn">EN</span><span lang="en">МН</span>

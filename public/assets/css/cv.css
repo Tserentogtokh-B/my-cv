@@ -35,7 +35,6 @@ strong { font-weight: 560; color: var(--ink); }
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   max-width: calc(210mm + 2rem); margin: 0 auto; padding: 12px 1rem;
 }
-.tb-right { display: flex; gap: .5rem; }
 .tb-btn {
   display: inline-flex; align-items: center; gap: .4rem;
   font: 500 11px/1 var(--font); letter-spacing: .02em; color: var(--ink); cursor: pointer;
@@ -43,11 +42,24 @@ strong { font-weight: 560; color: var(--ink); }
   transition: border-color .2s, transform .2s;
 }
 .tb-btn:hover { border-color: var(--ink); }
-.tb-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* Floating PDF download, bottom-right */
+.cv-download {
+  position: fixed; right: 24px; bottom: 24px; z-index: 10;
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 13px/1 var(--font); letter-spacing: .01em; color: #fff;
+  background: var(--ink); border-radius: 99px; padding: 14px 20px 14px 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.2);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.cv-download svg { width: 18px; height: 18px; flex: none; }
+.cv-download:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.26), 0 2px 4px rgba(0,0,0,.2); }
+.cv-download:active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .cv-download { transition: none; } }
 
 /* ── The sheet ──────────────────────────────────────────────── */
 .sheet {
-  width: 210mm; min-height: 297mm; margin: 0 auto 40px; background: #fff;
+  width: 210mm; min-height: 297mm; margin: 0 auto 96px; background: #fff;
   padding: 12mm 14mm 11mm;
   box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 40px rgba(0,0,0,.10);
 }
@@ -129,7 +141,7 @@ strong { font-weight: 560; color: var(--ink); }
 @page { size: A4; margin: 0; }
 @media print {
   body { background: #fff; }
-  .cv-toolbar { display: none; }
+  .cv-toolbar, .cv-download { display: none; }
   .sheet { margin: 0; box-shadow: none; width: 210mm; height: 297mm; min-height: 0; }
   .cv-link { border-bottom: 0; }
 }
@@ -137,5 +149,6 @@ strong { font-weight: 560; color: var(--ink); }
 /* ── Small screens: cv.js zooms the sheet down; nothing reflows ── */
 @media screen and (max-width: 840px) {
   .cv-toolbar { padding: 10px 8px; }
-  .sheet { margin-bottom: 16px; }
+  .sheet { margin-bottom: 88px; }   /* room so the floating button never covers the end of the CV */
+  .cv-download { right: 16px; bottom: 16px; }
 }

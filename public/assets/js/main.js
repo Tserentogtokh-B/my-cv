@@ -47,10 +47,8 @@
     document.title = TITLES[next];
     var btn = $('#langBtn');
     if (btn) btn.setAttribute('aria-label', next === 'mn' ? 'Switch to English' : 'Монгол хэл рүү шилжих');
-    $$('[data-cv]').forEach(function (a) {
-      a.href = 'cv-' + next + '.pdf';
-      a.setAttribute('download', 'Tserentogtokh_Batbayar_CV_' + next.toUpperCase() + '.pdf');
-    });
+    // The CV button opens the CV page in the language the visitor is reading
+    $$('[data-cv-page]').forEach(function (a) { a.href = next === 'en' ? 'cv.html?lang=en' : 'cv.html?lang=mn'; });
     if (save) {
       try { localStorage.setItem('lang', next); } catch (e) {}
       var url = new URL(location.href);

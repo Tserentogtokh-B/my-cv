@@ -11,6 +11,8 @@
       a.href = 'cv-' + lang + '.pdf';
       a.setAttribute('download', 'Tserentogtokh_Batbayar_CV_' + lang.toUpperCase() + '.pdf');
     });
+    // Back to the portfolio in the same language
+    document.querySelectorAll('[data-portfolio]').forEach(function (a) { a.href = lang === 'en' ? './?lang=en' : './?lang=mn'; });
     if (save) {
       try { localStorage.setItem('lang', lang); } catch (e) {}
       var url = new URL(location.href);
