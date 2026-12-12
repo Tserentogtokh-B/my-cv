@@ -1,0 +1,27 @@
+---
+// CV 05: skill cards (src/data/skills.ts → cvSkills). Spoken languages get level badges.
+import T from '../T.astro';
+import { cvSkills } from '../../data/skills';
+---
+<section class="sec wrap" id="skills">
+  <header class="sec-head reveal">
+    <span class="sec-num">05</span>
+    <h2><span lang="mn">Ур чадвар</span><span lang="en">Skills</span></h2>
+  </header>
+  <div class="skills">
+    {cvSkills.map((g) => (
+      <div class={g.wide ? 'card skill-group wide reveal' : 'card skill-group reveal'}>
+        <h3><span class="ic" aria-hidden="true">{g.icon}</span><T text={g.name} /></h3>
+        {g.levels ? (
+          <ul class="lang-list">
+            {g.items.map((item, i) => (
+              <li><T text={item} /> <span class={i === 0 ? 'lang-lvl native' : 'lang-lvl'}><T text={g.levels![i]} /></span></li>
+            ))}
+          </ul>
+        ) : (
+          <ul class="tags">{g.items.map((item) => <li><T text={item} /></li>)}</ul>
+        )}
+      </div>
+    ))}
+  </div>
+</section>

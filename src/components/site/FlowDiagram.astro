@@ -1,0 +1,39 @@
+---
+// "request → response" diagram. Packets run along the .wire paths (animated in main.js).
+// The wide version shows on desktop, the tall one on phones.
+---
+<figure class="flow" data-reveal>
+  <figcaption class="flow-head">
+    <span>request → response</span>
+    <span class="live"><span class="dot" aria-hidden="true"></span><span lang="mn">миний төслүүд ингэж ажилладаг</span><span lang="en">how my projects work</span></span>
+  </figcaption>
+  <svg class="flow-h" viewBox="0 0 1000 320" role="img" aria-label="Client → API (Django, FastAPI) → PostgreSQL/PostGIS and a model (XGBoost, OpenCV) → dashboard (Next.js, MapLibre)">
+    <g class="wires">
+      <path class="wire" data-route="a" d="M85 160 L345 160 C470 160 470 56 635 56 C800 56 800 160 910 160" />
+      <path class="wire" data-route="b" d="M85 160 L345 160 C470 160 470 264 635 264 C800 264 800 160 910 160" />
+      <path class="wire" data-route="c" d="M635 92 L635 228" />
+    </g>
+    <g class="packets"></g>
+    <g class="node" transform="translate(0 124)"><rect width="170" height="72" rx="16" /><text class="t" x="20" y="32">Client</text><text class="s" x="20" y="55">web · mobile</text></g>
+    <g class="node" transform="translate(250 124)"><rect width="190" height="72" rx="16" /><text class="t" x="20" y="32">API</text><text class="s" x="20" y="55">Django · FastAPI</text></g>
+    <g class="node" transform="translate(530 20)"><rect width="210" height="72" rx="16" /><text class="t" x="20" y="32">PostgreSQL</text><text class="s" x="20" y="55">PostGIS · SQL</text></g>
+    <g class="node" transform="translate(530 228)"><rect width="210" height="72" rx="16" /><text class="t" x="20" y="32">Model</text><text class="s" x="20" y="55">XGBoost · OpenCV</text></g>
+    <g class="node" transform="translate(820 124)"><rect width="180" height="72" rx="16" /><text class="t" x="20" y="32">Dashboard</text><text class="s" x="20" y="55">Next.js · MapLibre</text></g>
+  </svg>
+  <svg class="flow-v" viewBox="0 0 360 540" role="img" aria-label="Client → API → PostgreSQL and model → dashboard">
+    <g class="wires">
+      <path class="wire" data-route="a" d="M180 40 L180 180 C180 255 90 255 90 330 C90 405 180 405 180 490" />
+      <path class="wire" data-route="b" d="M180 40 L180 180 C180 255 270 255 270 330 C270 405 180 405 180 490" />
+    </g>
+    <g class="packets"></g>
+    <g class="node" transform="translate(105 10)"><rect width="150" height="60" rx="14" /><text class="t" x="16" y="27">Client</text><text class="s" x="16" y="45">web · mobile</text></g>
+    <g class="node" transform="translate(95 150)"><rect width="170" height="60" rx="14" /><text class="t" x="16" y="27">API</text><text class="s" x="16" y="45">Django · FastAPI</text></g>
+    <g class="node" transform="translate(10 300)"><rect width="160" height="60" rx="14" /><text class="t" x="16" y="27">PostgreSQL</text><text class="s" x="16" y="45">PostGIS · SQL</text></g>
+    <g class="node" transform="translate(190 300)"><rect width="160" height="60" rx="14" /><text class="t" x="16" y="27">Model</text><text class="s" x="16" y="45">XGBoost · OpenCV</text></g>
+    <g class="node" transform="translate(100 460)"><rect width="160" height="60" rx="14" /><text class="t" x="16" y="27">Dashboard</text><text class="s" x="16" y="45">Next.js · MapLibre</text></g>
+  </svg>
+  <p class="flow-caption">
+    <span lang="mn">Та сайт дээр нэг товч дарна → API өгөгдлийн сангаас мэдээлэл авч, хэрэгтэй бол AI загвараар тооцоолуулна → хариу нь дэлгэц дээр гарна. MFIS, Belchika хоёр яг ингэж ажилладаг.</span>
+    <span lang="en">You click something → the API fetches data from the database, or asks a model to work something out → the answer shows up on your screen. MFIS and Belchika both work this way.</span>
+  </p>
+</figure>

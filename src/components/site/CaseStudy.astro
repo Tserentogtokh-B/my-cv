@@ -1,0 +1,45 @@
+---
+// Big project card (featured: true in src/data/projects.ts): browser-framed screenshot + text.
+import T from '../T.astro';
+import type { Project } from '../../data/projects';
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+const href = p.live ?? p.source;
+const urlText = href?.replace(/^https?:\/\//, '');
+---
+<article class="case">
+  <a class={`case-media case-media--tint-${p.tint}`} href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cursor={p.live ? 'live' : 'code'} data-clip>
+    <div class="browser">
+      <div class="browser-bar">
+        <span class="dots"><i></i><i></i><i></i></span><span class="url"><svg><use href="#i-lock" /></svg>{urlText}</span>
+      </div>
+      <div class="browser-view">
+        {p.image && <img src={p.image.src} width={p.image.width} height={p.image.height} loading="lazy" alt="" data-parallax />}
+      </div>
+    </div>
+  </a>
+  <div class="case-body">
+    <div data-reveal>
+      <h3 class="case-title"><T text={p.title} /></h3>
+      <p class="case-meta">{p.year && <span>{p.year}</span>}<span>{p.kind}</span>{p.note && <T text={p.note} />}</p>
+      <p class="case-desc"><T text={p.desc} /></p>
+      <div class="case-links">
+        {p.live && (
+          <a class="pill pill--dark magnetic" href={p.live} target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><T text={p.liveLabel ?? { mn: 'Шууд үзэх', en: 'Live site' }} /><svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+        )}
+        {p.source ? (
+          <a class="pill magnetic" href={p.source} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github" /></svg><span lang="mn">Эх код</span><span lang="en">Source</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+        ) : (
+          <span class="lock"><svg aria-hidden="true"><use href="#i-lock" /></svg><span lang="mn">Эх код хаалттай</span><span lang="en">Private repo</span></span>
+        )}
+      </div>
+    </div>
+    <div class="case-side" data-reveal>
+      {p.bullets && <ul class="bullets">{p.bullets.map((b) => <li><T text={b} /></li>)}</ul>}
+      <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,37 @@
+---
+// <head> of the printable CV page (cv.html).
+import { profile } from '../data/profile';
+---
+<!DOCTYPE html>
+<html lang="mn" data-lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Батбаяр Цэрэнтогтох — CV</title>
+    <meta name="description" content="Батбаяр Цэрэнтогтох — Backend хөгжүүлэгч, МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. Backend, машин сургалт, computer vision төслүүд. Tserentogtokh Batbayar — Backend developer, ML and computer vision projects." />
+    <meta name="author" content="Batbayar Tserentogtokh" />
+    <meta name="theme-color" content="#f3f3f0" />
+    <link rel="canonical" href={`${profile.url}cv.html`} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+    // Pick the language before the page paints: ?lang=en|mn, then the saved choice, then Mongolian.
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'mn') ? q : (saved === 'en' ? 'en' : 'mn');
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.classList.add('js');
+    })();
+    </script>
+    <!-- Printable CV. cv-mn.pdf and cv-en.pdf are printed from this page (see README). -->
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/css/cv.css" />
+  </head>
+  <body>
+    <slot />
+    <script is:inline src="assets/js/cv.js"></script>
+  </body>
+</html>

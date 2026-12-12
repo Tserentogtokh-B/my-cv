@@ -1,0 +1,57 @@
+---
+// Hand-drawn picture for "Player vs. AI Games": a solved 8-queens board and a won tic-tac-toe grid.
+// The site version animates (queens drop, X/O draw in: see main.js); the CV version is static.
+interface Props {
+  variant: 'site' | 'cv';
+}
+const { variant } = Astro.props;
+---
+{variant === 'site' ? (
+  <svg class="drawing" id="boards" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="8 queens and tic-tac-toe">
+    <g transform="translate(36 62)">
+      <rect width="176" height="176" rx="6" fill="#fff" stroke="rgba(27,27,25,.12)" />
+      <path fill="#e9e9e4" d="M22 0h22v22H22zM66 0h22v22H66zM110 0h22v22h-22zM154 0h22v22h-22zM0 22h22v22H0zM44 22h22v22H44zM88 22h22v22H88zM132 22h22v22h-22zM22 44h22v22H22zM66 44h22v22H66zM110 44h22v22h-22zM154 44h22v22h-22zM0 66h22v22H0zM44 66h22v22H44zM88 66h22v22H88zM132 66h22v22h-22zM22 88h22v22H22zM66 88h22v22H66zM110 88h22v22h-22zM154 88h22v22h-22zM0 110h22v22H0zM44 110h22v22H44zM88 110h22v22H88zM132 110h22v22h-22zM22 132h22v22H22zM66 132h22v22H66zM110 132h22v22h-22zM154 132h22v22h-22zM0 154h22v22H0zM44 154h22v22H44zM88 154h22v22H88zM132 154h22v22h-22z" />
+      <g class="queens" fill="#ff5a26">
+        <circle cx="11" cy="11" r="6" /><circle cx="33" cy="143" r="6" /><circle cx="55" cy="99" r="6" /><circle cx="77" cy="165" r="6" />
+        <circle cx="99" cy="33" r="6" /><circle cx="121" cy="77" r="6" /><circle cx="143" cy="121" r="6" /><circle cx="165" cy="55" r="6" />
+      </g>
+    </g>
+    <g transform="translate(250 92)" stroke-linecap="round" fill="none">
+      <path d="M38 0v116M78 0v116M0 38h116M0 78h116" stroke="#c9c9c2" stroke-width="3" />
+      <g class="xo" stroke="#1b1b19" stroke-width="5">
+        <path d="M8 8l22 22M30 8 8 30" />
+        <path d="M47 47l22 22M69 47 47 69" />
+        <path d="M87 87l22 22M109 87 87 109" />
+      </g>
+      <g class="xo" stroke="#3b66ff" stroke-width="5">
+        <circle cx="98" cy="19" r="11" /><circle cx="19" cy="98" r="11" />
+      </g>
+      <path class="win" d="M4 4l108 108" stroke="#1b9a5f" stroke-width="3" />
+    </g>
+  </svg>
+) : (
+  <svg viewBox="0 0 320 180" role="img" aria-label="8 queens and tic-tac-toe" preserveAspectRatio="xMidYMid slice">
+    <rect width="320" height="180" fill="#f3f3f0" />
+    <g transform="translate(34 18)">
+      <rect width="144" height="144" fill="#ffffff" />
+      <path fill="#e9e9e4" d="M18 0h18v18H18zM54 0h18v18H54zM90 0h18v18H90zM126 0h18v18h-18zM0 18h18v18H0zM36 18h18v18H36zM72 18h18v18H72zM108 18h18v18h-18zM18 36h18v18H18zM54 36h18v18H54zM90 36h18v18H90zM126 36h18v18h-18zM0 54h18v18H0zM36 54h18v18H36zM72 54h18v18H72zM108 54h18v18h-18zM18 72h18v18H18zM54 72h18v18H54zM90 72h18v18H90zM126 72h18v18h-18zM0 90h18v18H0zM36 90h18v18H36zM72 90h18v18H72zM108 90h18v18h-18zM18 108h18v18H18zM54 108h18v18H54zM90 108h18v18H90zM126 108h18v18h-18zM0 126h18v18H0zM36 126h18v18H36zM72 126h18v18H72zM108 126h18v18h-18z" />
+      <g fill="#ff5a26" font-family="Segoe UI Symbol, DejaVu Sans, serif" font-size="15" text-anchor="middle">
+        <text x="9" y="14">♛</text><text x="27" y="122">♛</text><text x="45" y="86">♛</text><text x="63" y="140">♛</text>
+        <text x="81" y="32">♛</text><text x="99" y="68">♛</text><text x="117" y="104">♛</text><text x="135" y="50">♛</text>
+      </g>
+      <rect width="144" height="144" fill="none" stroke="#c9c9c2" stroke-width="1.5" />
+    </g>
+    <g transform="translate(206 38)" stroke-linecap="round">
+      <path d="M34 0v104M70 0v104M0 34h104M0 70h104" stroke="#8a8078" stroke-width="3" />
+      <g stroke="#1b1b19" stroke-width="5">
+        <path d="M7 7l20 20M27 7 7 27" />
+        <path d="M43 43l20 20M63 43 43 63" />
+        <path d="M79 79l18 18M97 79 79 97" />
+      </g>
+      <g fill="none" stroke="#3b66ff" stroke-width="5">
+        <circle cx="88" cy="17" r="10" /><circle cx="17" cy="88" r="10" />
+      </g>
+      <path d="M5 5l94 94" stroke="#1b9a5f" stroke-width="3" opacity=".75" />
+    </g>
+  </svg>
+)}

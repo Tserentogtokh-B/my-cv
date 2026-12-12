@@ -1,0 +1,33 @@
+---
+// Small project card (featured: false in src/data/projects.ts).
+import T from '../T.astro';
+import Boards from '../drawings/Boards.astro';
+import type { Project } from '../../data/projects';
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+const href = p.source ?? p.live;
+---
+<article>
+  <a class="mini-media" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cursor={p.source ? 'code' : 'live'} data-clip>
+    {p.drawing === 'boards' ? (
+      <Boards variant="site" />
+    ) : (
+      p.image && <div class="shot"><img src={p.image.src} width={p.image.width} height={p.image.height} loading="lazy" alt="" data-parallax /></div>
+    )}
+  </a>
+  <div class="mini-body" data-reveal>
+    <h3 class="case-title"><T text={p.title} /></h3>
+    <p class="case-meta"><span>{p.kind}</span></p>
+    <p class="case-desc"><T text={p.desc} /></p>
+    <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+    {p.source && (
+      <a class="pill magnetic" href={p.source} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github" /></svg><span lang="mn">Эх код</span><span lang="en">Source</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+    )}
+    {!p.source && p.live && (
+      <a class="pill pill--dark magnetic" href={p.live} target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><T text={p.liveLabel ?? { mn: 'Шууд үзэх', en: 'Live site' }} /><svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur" /></svg></a>
+    )}
+  </div>
+</article>

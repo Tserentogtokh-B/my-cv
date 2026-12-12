@@ -1,0 +1,13 @@
+---
+// Prints text in both languages: <span lang="mn">…</span><span lang="en">…</span>.
+// The page shows only the current language. Text without `en` is printed once.
+import type { Text } from '../data/types';
+
+interface Props {
+  text: Text;
+}
+const { text } = Astro.props;
+---
+{text.en === undefined
+  ? <Fragment set:html={text.mn} />
+  : <><span lang="mn" set:html={text.mn} /><span lang="en" set:html={text.en} /></>}

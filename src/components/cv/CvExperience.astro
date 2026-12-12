@@ -1,0 +1,45 @@
+---
+// CV 02: work experience. Full card per job; jobs with cv.compact become one line.
+import T from '../T.astro';
+import { jobs } from '../../data/experience';
+---
+<section class="sec wrap" id="experience">
+  <header class="sec-head reveal">
+    <span class="sec-num">02</span>
+    <h2><span lang="mn">Ажлын туршлага</span><span lang="en">Work experience</span></h2>
+  </header>
+  {jobs.map((job) =>
+    job.cv?.compact ? (
+      <div class="card role-row reveal">
+        <div>
+          <div class="t"><T text={job.cv.org ?? job.org} /></div>
+          <div class="s"><T text={job.cv.role ?? job.role} /></div>
+        </div>
+        <div class="d">{job.dates}</div>
+      </div>
+    ) : (
+      <article class="card job reveal">
+        <div class="job-side">
+          {job.logo && <div class="job-logo" aria-hidden="true">{job.logo}</div>}
+          <div class="job-co"><T text={job.cv?.org ?? job.org} /></div>
+          <div class="job-meta">
+            {job.dates}
+            {job.duration && <><br /><span lang="mn">{job.duration.mn} · {job.place?.mn}</span><span lang="en">{job.duration.en ?? job.duration.mn} · {job.place?.en ?? job.place?.mn}</span></>}
+          </div>
+        </div>
+        <div class="job-main">
+          <h3 class="job-role"><T text={job.cv?.role ?? job.role} /></h3>
+          {(job.cv?.focus ?? job.focus) && <p class="job-role-sub"><T text={(job.cv?.focus ?? job.focus)!} /></p>}
+          <ul class="bullets">{(job.cv?.bullets ?? job.bullets).map((b) => <li><T text={b} /></li>)}</ul>
+          {job.subrole && (
+            <div class="sub-role">
+              <b><T text={job.subrole.title} /></b>
+              <span>{job.subrole.dates}</span>
+            </div>
+          )}
+          <ul class="chips">{job.tags.map((tag) => <li><T text={tag} /></li>)}</ul>
+        </div>
+      </article>
+    )
+  )}
+</section>

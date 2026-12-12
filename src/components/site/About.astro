@@ -1,0 +1,34 @@
+---
+// "Миний тухай": heading, paragraphs, the diagram and the quick-facts list.
+// Text lives in src/data/about.ts and src/data/profile.ts.
+import T from '../T.astro';
+import FlowDiagram from './FlowDiagram.astro';
+import { aboutTitle, aboutText } from '../../data/about';
+import { profile, quickFacts } from '../../data/profile';
+---
+<section class="section wrap" id="about">
+  <div class="about-grid">
+    <div>
+      <p class="label" data-scramble>/about</p>
+      <h2 class="statement" data-split><T text={aboutTitle} /></h2>
+    </div>
+    <div class="about-copy lede" data-reveal>
+      {aboutText.mn.map((p) => <p lang="mn" set:html={p} />)}
+      {aboutText.en.map((p) => <p lang="en" set:html={p} />)}
+    </div>
+  </div>
+  <div class="about-grid about-grid--wide">
+    <FlowDiagram />
+    <ul class="facts-list" data-reveal>
+      {quickFacts.map((f) =>
+        f === 'phone' ? (
+          <li><span class="k"><span lang="mn">Утас</span><span lang="en">Phone</span></span><span class="v">{profile.phones.map((p, i) => <>{i > 0 && ' · '}<a href={`tel:${p.tel}`}>{p.short}</a></>)}</span></li>
+        ) : f === 'email' ? (
+          <li><span class="k"><span lang="mn">Имэйл</span><span lang="en">Email</span></span><span class="v"><a href={`mailto:${profile.email}`}>{profile.email}</a></span></li>
+        ) : (
+          <li><span class="k"><T text={f.label} /></span><span class="v">{f.ok ? <span class="ok"><span class="dot" aria-hidden="true"></span><T text={f.value} /></span> : <T text={f.value} />}</span></li>
+        )
+      )}
+    </ul>
+  </div>
+</section>

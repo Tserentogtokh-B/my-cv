@@ -1,0 +1,31 @@
+---
+// The portfolio page (tserentogtokh.dev). Each section is its own component in src/components/site/;
+// the text and lists they show live in src/data/.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Icons from '../components/site/Icons.astro';
+import Header from '../components/site/Header.astro';
+import Hero from '../components/site/Hero.astro';
+import Ticker from '../components/site/Ticker.astro';
+import About from '../components/site/About.astro';
+import Experience from '../components/site/Experience.astro';
+import Work from '../components/site/Work.astro';
+import Milestones from '../components/site/Milestones.astro';
+import Skills from '../components/site/Skills.astro';
+import Contact from '../components/site/Contact.astro';
+import Footer from '../components/site/Footer.astro';
+---
+<SiteLayout>
+  <Icons />
+  <Header />
+  <main id="main">
+    <Hero />
+    <Ticker />
+    <About />
+    <Experience />
+    <Work />
+    <Milestones />
+    <Skills />
+    <Contact />
+  </main>
+  <Footer />
+</SiteLayout>

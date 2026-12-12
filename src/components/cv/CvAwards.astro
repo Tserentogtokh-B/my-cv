@@ -1,0 +1,50 @@
+---
+// CV 04: awards timeline, education and certificates (src/data/milestones.ts).
+import T from '../T.astro';
+import { awards, education, certificates } from '../../data/milestones';
+---
+<section class="sec wrap" id="awards">
+  <header class="sec-head reveal">
+    <span class="sec-num">04</span>
+    <h2><span lang="mn">Шагнал, боловсрол</span><span lang="en">Awards &amp; education</span></h2>
+  </header>
+  <div class="two-col">
+    <div class="reveal">
+      <h3 class="col-title"><span lang="mn">Шагнал, тэмцээн, тэтгэлэг</span><span lang="en">Awards, competitions &amp; scholarships</span></h3>
+      <ol class="timeline">
+        {awards.map((a) => (
+          <li class={a.scholarship ? 'sch' : undefined}>
+            <span class="t-date"><T text={a.date} /></span>
+            <div class="t-title"><T text={a.title} /><span class="t-badge"><T text={a.badge} /></span></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="reveal">
+      <h3 class="col-title"><span lang="mn">Боловсрол</span><span lang="en">Education</span></h3>
+      <div class="card edu-card">
+        <div class="edu-school"><T text={education.school} /></div>
+        <div class="edu-prog"><T text={education.program} /></div>
+        <div class="pills">
+          {education.pills.map((p) => <span class={p.ok ? 'pill g' : 'pill'}><T text={p.text} /></span>)}
+        </div>
+        <p class="edu-note"><T text={education.note} /></p>
+      </div>
+      <h3 class="col-title"><span lang="mn">Сургалт, сертификат</span><span lang="en">Training &amp; certificates</span></h3>
+      <ul class="certs">
+        {certificates.map((c) => (
+          <li class="card">
+            <div>
+              <div class="t"><T text={c.title} /></div>
+              <div class="s"><T text={c.issuer} /></div>
+            </div>
+            <div class="d">
+              {c.date}
+              {c.inProgress && <><br /><span class="live"><span lang="mn">Суралцаж байна</span><span lang="en">In progress</span></span></>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

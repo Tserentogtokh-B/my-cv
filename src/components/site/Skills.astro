@@ -1,0 +1,30 @@
+---
+// "Ур чадвар, хэрэгсэл": numbered list of skill groups (src/data/skills.ts → siteSkills).
+import T from '../T.astro';
+import { siteSkills } from '../../data/skills';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="section wrap" id="skills">
+  <div class="section-head">
+    <p class="label" data-scramble>/stack</p>
+    <h2 class="statement" data-split>
+      <span lang="mn">Ур чадвар, хэрэгсэл</span>
+      <span lang="en">Skills &amp; tools</span>
+    </h2>
+  </div>
+  <ol class="stack" data-stagger>
+    {siteSkills.map((g, i) => (
+      <li>
+        <span class="n">{pad(i + 1)}</span>
+        <span class="g"><T text={g.name} /></span>
+        <span class="items">
+          {g.items.map((item, j) => (
+            <span><T text={item} />{g.levels?.[j] && <span class="lvl"><span><T text={g.levels[j]} /></span></span>}</span>
+          ))}
+        </span>
+        <span class="sq" aria-hidden="true">{g.dots.map((c) => <i class={`c-${c}`}></i>)}</span>
+      </li>
+    ))}
+  </ol>
+</section>

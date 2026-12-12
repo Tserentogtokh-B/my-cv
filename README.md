@@ -1,63 +1,102 @@
 # Батбаяр Цэрэнтогтох — Portfolio · CV
 
-**Сайт:** https://tserentogtokh.dev/ · **English:** https://tserentogtokh.dev/?lang=en
+**Сайт:** https://tserentogtokh.dev/ · **English:** https://tserentogtokh.dev/?lang=en · **CV:** https://tserentogtokh.dev/cv.html
 
-Backend хөгжүүлэгч, МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. Энэ репо нь миний portfolio болон CV-ийн эх код. GitHub Pages-ээр (`main` салбар, `CNAME`) шууд нийтлэгдэнэ — build алхам байхгүй.
+[Astro](https://astro.build) дээр хийсэн. Build хийхэд энгийн HTML/CSS/JS гарна. `main` руу push хийхэд GitHub Actions сайтыг өөрөө build хийгээд GitHub Pages руу гаргана.
+
+## Юуг хаанаас засах вэ
+
+**Ихэнх тохиолдолд зөвхөн `src/data/` доторх файлуудыг засна.** Сайт болон CV хоёулаа эндээс уншдаг.
+
+| Засах зүйл | Файл |
+| --- | --- |
+| Нэр, имэйл, утас, GitHub, "Миний тухай" жагсаалт | `src/data/profile.ts` |
+| Hero-ийн өгүүлбэр, "Миний тухай" текст, CV-ийн танилцуулга | `src/data/about.ts` |
+| Hero-ийн 4 тоо, "Сүүлийн үед" гүйдэг мөр | `src/data/highlights.ts` |
+| Ажлын туршлага | `src/data/experience.ts` |
+| **Төслүүд** (сайт + CV) | `src/data/projects.ts` |
+| Шагнал, боловсрол, сертификат | `src/data/milestones.ts` |
+| Ур чадвар | `src/data/skills.ts` |
+| Өнгө, фонт, хэмжээ, layout | `public/assets/css/site.css` (CV: `public/assets/css/cv.css`) |
+| Animation, хэл солих, slider | `public/assets/js/main.js` |
+| Hero-ийн dither портрет | `public/assets/js/portrait.js` |
+| Хэсгийн бүтэц, гарчиг, товчлуурын бичвэр | `src/components/site/*.astro` (CV: `src/components/cv/*.astro`) |
+
+### Хоёр хэл
+
+Текст бүр `{ mn: '…', en: '…' }` хэлбэртэй. Хоёр хэл дээр адилхан бол `en`-ийг орхиж болно: `{ mn: 'Docker' }`.
+Текст дотор `<strong>тод</strong>`, `<em>онцлох</em>`, `<span class="muted">саарал</span>` ашиглаж болно.
+
+### Шинэ төсөл нэмэх
+
+1. Screenshot-оо `public/assets/projects/` руу `.webp` хэлбэрээр (1200–1440px өргөн) хийнэ.
+2. `src/data/projects.ts` дотор байгаа төслийн блокийг хуулж, агуулгыг нь солино.
+   - `featured: true` бол сайт дээр том карт, `false` бол жижиг карт.
+   - `source`-ийг орхивол "Эх код хаалттай" гэж гарна.
+   - `cv: { … }` нь CV дээр өөр үгээр бичих хэсэг. Хэрэггүй бол орхино, тэгвэл сайтын текстийг хэрэглэнэ.
+
+### Шинэ ажил нэмэх
+
+`src/data/experience.ts` дотор Rookie Systems-ийн блокийг хуулж жагсаалтын эхэнд нэмнэ. Эхнийх нь сайт дээр нээлттэй харагдана.
+
+## Компьютер дээрээ ажиллуулах
+
+Эхний удаа (Node.js 22+ хэрэгтэй):
+
+```powershell
+npm install
+```
+
+Засахдаа ажиллуулж байх. Файл хадгалах бүрд http://localhost:4321 өөрөө шинэчлэгдэнэ:
+
+```powershell
+npm run dev
+```
+
+Build хийж шалгах (`dist/` руу гарна):
+
+```powershell
+npm run build
+npm run preview
+```
+
+## CV PDF шинэчлэх
+
+CV-ийн агуулгыг өөрчилсний дараа (Edge эсвэл Chrome хэрэгтэй):
+
+```powershell
+npm run pdf
+```
+
+`public/cv-mn.pdf`, `public/cv-en.pdf` дахин үүснэ. Тэднийг commit хийгээд push хийнэ.
+
+## Нийтлэх
+
+```powershell
+git add -A
+git commit -m "Update portfolio"
+git push origin main
+```
+
+GitHub Actions (`.github/workflows/deploy.yml`) 1–2 минутын дотор сайтыг шинэчилнэ. Явцыг repo-ийн **Actions** tab-аас харна.
+Анх нэг удаа: repo **Settings → Pages → Source**-ийг **GitHub Actions** болгосон байх ёстой.
 
 ## Бүтэц
 
-| Файл | Юу вэ |
-| --- | --- |
-| `index.html` | Portfolio сайт. Монгол/Англи хоёр хэлтэй: текст бүр `<span lang="mn">…</span><span lang="en">…</span>` хэлбэрээр хоёр удаа байна. |
-| `assets/css/site.css` | Сайтын загвар (өнгө, фонт, layout). Хөдөлгөөн бүхэлдээ JS-д. |
-| `assets/css/fonts.css` | Өөрөө байршуулсан фонтууд: Geologica (variable) + JetBrains Mono. `cyrillic-ext` нь Ү ү Ө ө-г агуулна. |
-| `assets/js/main.js` | Бүх animation, хэл солих, accordion, имэйл slider. |
-| `assets/js/portrait.js` | Hero-ийн WebGL портрет: 8×8 Bayer dither, хулганы доор жинхэнэ зураг харуулах линз. |
-| `assets/vendor/` | GSAP 3.15 (ScrollTrigger, SplitText, ScrambleText, Draggable, MotionPath) + Lenis 1.3. CDN-гүй. |
-| `cv.html` | Хэвлэх CV хуудас (A4). `cv-mn.pdf`, `cv-en.pdf` эндээс үүснэ. |
-| `cv-mn.pdf`, `cv-en.pdf` | Сайтын "CV" товчоор татагдах PDF (2 хуудас). |
-| `assets/projects/` | Төслийн screenshot-ууд (`.webp`). |
-| `cv_tserentogtokh.html` | Хуучин холбоосыг шинэ хуудас руу шилжүүлнэ. |
-
-## Animation-ууд
-
-- **Intro:** header, портрет, тэмдэглэгээнүүд дараалан гарч ирнэ; гарчгийн мөрүүд доороос (SplitText mask), тоонууд 0-оос тоологдоно.
-- **Портрет:** WebGL shader зургийг 1-bit dither болгож, бүдүүн пикселээс нарийн руу «тодорно». Хулгана/хуруугаар хүрэхэд линзний дотор өнгөт зураг харагдана.
-- **Hero grid:** хулганы ойролцоо торны шугам тодорно; тэмдэглэгээнүүд parallax-аар хөдөлнө.
-- **Ticker:** төгсгөлгүй гүйдэг, scroll-ын хурд, чиглэлийг дагаж хурдсана/буцна.
-- **Smooth scroll:** Lenis + ScrollTrigger.
-- **Гарчиг:** `/about` шошго scramble хийгдэж, гарчиг мөр мөрөөрөө гарна.
-- **Систем diagram:** Client → API → PostgreSQL / Model → Dashboard замаар пакетууд гүйнэ (MotionPath).
-- **Төслүүд:** зураг inset-ээс нээгдэж (clip-path scrub), screenshot дотроо parallax-аар гүйнэ; хулганын дэргэд «Сайт үзэх» бөмбөлөг.
-- **Тоглоомын самбар:** 8 хатан унаж, X/O зурагдана.
-- **Timeline:** уншихын хэрээр шугам зурагдана.
-- **Контакт:** том үг солигдоно; slider-ийг гулсуулж (эсвэл дарж) имэйлээ харуулна.
-- **Footer:** эргэлддэг тойрог текст, Улаанбаатарын цаг.
-
-`prefers-reduced-motion` асаалттай үед smooth scroll, scroll animation, давтагдах хөдөлгөөн бүгд унтарна. JavaScript ажиллахгүй үед бүх агуулга шууд харагдана.
-
-## Засах
-
-- **Текст:** `index.html`-д хоёр хэлийг хоёуланг нь засна.
-- **Шинэ том төсөл:** `<article class="case">` блокийг хуулна. Жижиг төсөл бол `.mini-grid` доторх `<article>`-ийг хуулна. Зургийг `assets/projects/` руу `.webp` хэлбэрээр (1200–1440px өргөн) хийнэ.
-- **CV-ийн агуулга:** `cv.html`-ийг засаад PDF-ээ дахин үүсгэнэ.
-
-## Локалаар ажиллуулах
-
-`file://`-ээр нээхэд фонт ачаалагдахгүй байж магадгүй тул жижиг сервер ашиглана:
-
-```powershell
-python -m http.server 8000   # http://localhost:8000
 ```
-
-## PDF-ийг дахин үүсгэх (Windows, Microsoft Edge)
-
-Дээрх сервер ажиллаж байхад:
-
-```powershell
-$edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-& $edge --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD\cv-mn.pdf" "http://localhost:8000/cv.html"
-& $edge --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD\cv-en.pdf" "http://localhost:8000/cv.html?lang=en"
+src/
+  data/            ← агуулга (энийг голчлон засна)
+  components/
+    site/          ← сайтын хэсгүүд: Header, Hero, About, Work, Contact…
+    cv/            ← CV хуудасны хэсгүүд
+    drawings/      ← гараар зурсан SVG (8 хатан + Икс-Оу)
+    T.astro        ← хоёр хэлтэй текст хэвлэгч
+  layouts/         ← <head> (title, SEO, фонт, script)
+  pages/
+    index.astro    → index.html (portfolio)
+    cv.astro       → cv.html (хэвлэх CV)
+public/            ← өөрчлөгдөхгүй хуулагдах файлууд: зураг, фонт, CSS, JS, PDF, CNAME
+scripts/make-pdf.mjs
 ```
 
 ## Лиценз

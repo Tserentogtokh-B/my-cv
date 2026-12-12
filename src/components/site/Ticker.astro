@@ -1,0 +1,17 @@
+---
+// The endless "Recently" strip. Items come from src/data/highlights.ts.
+import T from '../T.astro';
+import { ticker } from '../../data/highlights';
+---
+<div class="ticker" aria-label="Recent milestones" data-intro>
+  <div class="ticker-label">
+    <svg aria-hidden="true"><use href="#i-spark" /></svg><span class="txt"><span lang="mn">Сүүлийн үед</span><span lang="en">Recently</span></span>
+  </div>
+  <div class="ticker-track">
+    <ul class="ticker-list">
+      {ticker.map((item) => (
+        <li><b><T text={item.title} /></b> <span><T text={item.note} /></span></li>
+      ))}
+    </ul>
+  </div>
+</div>

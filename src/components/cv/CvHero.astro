@@ -1,0 +1,44 @@
+---
+// CV: hero (title, name, lead, buttons, photo) and the row of four numbers.
+import T from '../T.astro';
+import Icon from './Icon.astro';
+import { profile } from '../../data/profile';
+import { cvTitle, cvLead } from '../../data/about';
+import { cvFacts } from '../../data/highlights';
+---
+<section class="hero wrap" id="top">
+  <div class="hero-text">
+    <p class="eyebrow"><T text={cvTitle} /></p>
+    <h1>
+      <span lang="mn"><span class="line"><em>Батбаяр</em></span> <span class="line">Цэрэнтогтох</span></span>
+      <span lang="en"><span class="line">Tserentogtokh</span> <span class="line"><em>Batbayar</em></span></span>
+    </h1>
+    <p class="lead"><T text={cvLead} /></p>
+    <p class="status">
+      <span class="dot" aria-hidden="true"></span>
+      <span lang="mn">Бүтэн цагаар ажиллах боломжтой</span>
+      <span lang="en">Available for full-time work</span>
+    </p>
+    <div class="cta">
+      <a class="btn btn-accent" href="#projects"><span lang="mn">Төслүүдийг үзэх</span><span lang="en">See my projects</span><Icon name="down" /></a>
+      <a class="btn btn-ghost" href={`mailto:${profile.email}`}><Icon name="mail" /><span lang="mn">Имэйл бичих</span><span lang="en">Email me</span></a>
+      <a class="btn btn-ghost" href={profile.github} target="_blank" rel="noopener"><Icon name="github" /> GitHub</a>
+    </div>
+    <p class="print-only print-contacts">
+      {profile.phones.map((p) => p.long).join(' · ')} · {profile.email}
+      <br />
+      {profile.githubShort} · tserentogtokh.dev · <span lang="mn">Баянгол дүүрэг, Улаанбаатар</span><span lang="en">Bayangol District, Ulaanbaatar</span>
+    </p>
+  </div>
+  <figure class="hero-photo">
+    <img src="assets/avatar.jpg" width="480" height="480" alt="Батбаяр Цэрэнтогтох / Tserentogtokh Batbayar" fetchpriority="high" />
+  </figure>
+</section>
+<div class="facts wrap reveal">
+  {cvFacts.map((f) => (
+    <div class="fact">
+      <div class="fact-num">{f.value}{f.suffix && <small>{f.suffix.en !== undefined && ' '}<T text={f.suffix} /></small>}</div>
+      <div class="fact-lbl"><T text={f.label} /></div>
+    </div>
+  ))}
+</div>

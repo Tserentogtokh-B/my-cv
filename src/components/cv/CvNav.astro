@@ -1,0 +1,28 @@
+---
+// CV: skip link and the sticky top bar (sections, language button, PDF download).
+import T from '../T.astro';
+import Icon from './Icon.astro';
+import { profile } from '../../data/profile';
+---
+<a class="skip" href="#main"><span lang="mn">Үндсэн агуулга руу шилжих</span><span lang="en">Skip to content</span></a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./" aria-label="Portfolio">
+      <span class="brand-mark"><span lang="mn">БЦ</span><span lang="en">TB</span></span>
+      <span class="brand-name"><T text={profile.shortName} /></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#experience"><span lang="mn">Туршлага</span><span lang="en">Experience</span></a>
+      <a href="#projects"><span lang="mn">Төслүүд</span><span lang="en">Projects</span></a>
+      <a href="#skills"><span lang="mn">Ур чадвар</span><span lang="en">Skills</span></a>
+      <a href="#contact"><span lang="mn">Холбоо барих</span><span lang="en">Contact</span></a>
+      <a href="./"><span lang="mn">Portfolio ↗</span><span lang="en">Portfolio ↗</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch to English">
+        <span lang="mn">EN</span><span lang="en">МН</span>
+      </button>
+      <a class="btn btn-sm" data-cv href="cv-mn.pdf" download><Icon name="download" /> CV</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,48 @@
+---
+// Portrait with the dither effect, the four labels around it, the intro sentence and the numbers.
+import T from '../T.astro';
+import { heroIntro, heroNotes } from '../../data/about';
+import { siteFacts } from '../../data/highlights';
+
+// Position and parallax depth of each label (styled in site.css as .note--a … .note--d).
+const spots = [
+  { cls: 'a', depth: 18 },
+  { cls: 'b', depth: 26 },
+  { cls: 'c', depth: 22 },
+  { cls: 'd', depth: 14 },
+];
+---
+<section class="hero" id="top" aria-label="Intro">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-grid hero-grid--hot" aria-hidden="true"></div>
+  <div class="hero-stage">
+    <div class="notes" aria-hidden="true">
+      {heroNotes.slice(0, 4).map((n, i) => (
+        <div class={`note note--${spots[i].cls}`} data-intro data-depth={spots[i].depth}>
+          <i class={`c-${n.color}`}></i><span><b><T text={n.title} /></b><br />{n.tools}</span>
+        </div>
+      ))}
+    </div>
+    <div class="portrait-col">
+      <figure class="portrait" id="portrait" data-intro>
+        <img src="assets/avatar.jpg" width="480" height="480" alt="Батбаяр Цэрэнтогтох / Tserentogtokh Batbayar" fetchpriority="high" />
+        <canvas aria-hidden="true"></canvas>
+      </figure>
+      <p class="portrait-hint" aria-hidden="true">
+        <span lang="mn">↑ Хулгана эсвэл хуруугаараа хүрч өнгөтэй харах</span>
+        <span lang="en">↑ Hover or tap to see in colour</span>
+      </p>
+    </div>
+  </div>
+  <div class="hero-foot wrap">
+    <h1 class="hero-intro" data-intro><T text={heroIntro} /></h1>
+    <div class="facts" data-intro>
+      {siteFacts.map((f) => (
+        <div class="fact">
+          <span class="fact-num"><span data-count={f.value} data-decimals={f.decimals}>{f.value}</span>{f.suffix && <small><T text={f.suffix} /></small>}</span>
+          <span class="fact-lbl"><T text={f.label} /></span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

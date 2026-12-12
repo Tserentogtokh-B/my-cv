@@ -1,0 +1,70 @@
+---
+// <head> of the portfolio site: title, SEO / social preview, fonts, styles and scripts.
+import { profile } from '../data/profile';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Tserentogtokh Batbayar',
+  alternateName: 'Батбаяр Цэрэнтогтох',
+  url: profile.url,
+  image: `${profile.url}assets/avatar.jpg`,
+  email: `mailto:${profile.email}`,
+  jobTitle: 'Backend Developer',
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University of Mongolia' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Ulaanbaatar', addressCountry: 'MN' },
+  sameAs: [profile.github],
+  knowsAbout: ['Backend development', 'Django', 'FastAPI', 'PostgreSQL', 'PostGIS', 'Next.js', 'Machine Learning', 'Remote sensing', 'Computer Vision', 'Algorithms', 'C++', 'Python', 'TypeScript'],
+};
+---
+<!DOCTYPE html>
+<html lang="mn" data-lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Батбаяр Цэрэнтогтох — Backend хөгжүүлэгч · Portfolio</title>
+    <meta name="description" content="Батбаяр Цэрэнтогтох — Backend хөгжүүлэгч, МУИС-ийн Компьютерын ухааны 4-р түвшний оюутан. Backend, машин сургалт, computer vision төслүүд. Tserentogtokh Batbayar — backend developer, ML and computer vision projects." />
+    <meta name="author" content="Batbayar Tserentogtokh" />
+    <meta name="theme-color" content="#f3f3f0" />
+    <link rel="canonical" href={profile.url} />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Tserentogtokh Batbayar — Backend Developer · Portfolio" />
+    <meta property="og:description" content="Backend developer and final-year Computer Science student at the National University of Mongolia. Backend, machine learning and computer vision projects." />
+    <meta property="og:url" content={profile.url} />
+    <meta property="og:image" content={`${profile.url}assets/og.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+    // Before first paint: pick the language (?lang=, then saved choice, then Mongolian)
+    // and mark the page as scripted. If the main script never starts, show everything after 2.5 s.
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search).get('lang'), saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = (q === 'en' || q === 'mn') ? q : (saved === 'en' ? 'en' : 'mn');
+      d.setAttribute('data-lang', lang); d.lang = lang;
+      d.classList.add('js', 'is-loading');
+      setTimeout(function () { d.classList.remove('is-loading'); }, 2500);
+    })();
+    </script>
+    <link rel="preload" href="assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/avatar.jpg" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld, null, 2)} />
+    <script is:inline src="assets/vendor/gsap.min.js" defer></script>
+    <script is:inline src="assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script is:inline src="assets/vendor/SplitText.min.js" defer></script>
+    <script is:inline src="assets/vendor/ScrambleTextPlugin.min.js" defer></script>
+    <script is:inline src="assets/vendor/Draggable.min.js" defer></script>
+    <script is:inline src="assets/vendor/MotionPathPlugin.min.js" defer></script>
+    <script is:inline src="assets/vendor/lenis.min.js" defer></script>
+    <script is:inline src="assets/js/portrait.js" defer></script>
+    <script is:inline src="assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

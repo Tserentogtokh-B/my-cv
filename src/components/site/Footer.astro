@@ -1,0 +1,24 @@
+---
+import T from '../T.astro';
+import { profile } from '../../data/profile';
+---
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="meta">
+      <b><T text={profile.name} /></b>
+      <span>© 2026 · <T text={profile.city} /></span>
+    </div>
+    <div class="ring">
+      <svg class="text" viewBox="0 0 132 132" aria-hidden="true">
+        <defs><path id="ringPath" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0" /></defs>
+        <text><textPath href="#ringPath" textLength="326" lengthAdjust="spacing">build • ship • learn • repeat • </textPath></text>
+      </svg>
+      <a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github" /></svg></a>
+    </div>
+    <div class="meta right">
+      <span><T text={profile.city} /> · <b id="clock">--:--</b> <span class="mono">UTC+8</span></span>
+      <a class="to-top" href="#top"><span lang="mn">Дээш буцах</span><span lang="en">Back to top</span><svg width="14" height="14" aria-hidden="true"><use href="#i-up" /></svg></a>
+    </div>
+  </div>
+</footer>
+<div class="cursor" id="cursor" aria-hidden="true"></div>

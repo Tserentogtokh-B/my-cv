@@ -1,0 +1,35 @@
+---
+// "Хийсэн төслүүд": big cards first, then the small ones. Projects come from src/data/projects.ts.
+import CaseStudy from './CaseStudy.astro';
+import MiniProject from './MiniProject.astro';
+import { projects, moreProjectsUrl } from '../../data/projects';
+
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+---
+<section class="section wrap" id="work">
+  <div class="section-head section-head--split">
+    <div>
+      <p class="label" data-scramble>/work</p>
+      <h2 class="statement" data-split>
+        <span lang="mn">Хийсэн төслүүд</span>
+        <span lang="en">Things I've built</span>
+      </h2>
+    </div>
+    <p class="lede" data-reveal style="max-width:30ch">
+      <span lang="mn">Ихэнхийг нь одоо шууд нээж үзэх, эсвэл кодыг нь GitHub дээр харж болно.</span>
+      <span lang="en">You can open most of these right now, or read their code on GitHub.</span>
+    </p>
+  </div>
+  {featured.map((p) => <CaseStudy project={p} />)}
+  <div class="mini-grid">
+    {others.map((p) => <MiniProject project={p} />)}
+  </div>
+  <div class="more" data-reveal>
+    <a class="pill pill--soft magnetic" href={moreProjectsUrl} target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-github" /></svg>
+      <span lang="mn">Бусад төслүүд GitHub дээр</span><span lang="en">More on GitHub</span>
+      <svg class="arrow" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+    </a>
+  </div>
+</section>

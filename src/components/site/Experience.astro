@@ -1,0 +1,58 @@
+---
+// "Ажлын туршлага" accordion. Jobs come from src/data/experience.ts; the first one starts open.
+import T from '../T.astro';
+import { jobs } from '../../data/experience';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="section wrap" id="experience">
+  <div class="section-head">
+    <p class="label" data-scramble>/experience</p>
+    <h2 class="statement" data-split>
+      <span lang="mn">Ажлын туршлага</span>
+      <span lang="en">Where I've worked</span>
+    </h2>
+  </div>
+  <div class="rows" data-accordion>
+    {jobs.map((job, i) => {
+      const id = `job-${i + 1}`;
+      const open = i === 0;
+      const hasSide = Boolean(job.focus || job.subrole);
+      const bullets = <ul class="bullets">{job.bullets.map((b) => <li><T text={b} /></li>)}</ul>;
+      const tags = <ul class="tags">{job.tags.map((tag) => <li><T text={tag} /></li>)}</ul>;
+      return (
+        <article class={open ? 'row is-open' : 'row'} data-reveal>
+          <button class="row-btn" type="button" aria-expanded={open ? 'true' : 'false'} aria-controls={id}>
+            <span class="row-num">{pad(i + 1)}</span>
+            <span class="row-title"><T text={job.org} /></span>
+            <span class="row-role"><T text={job.role} /></span>
+            <span class="row-date">{job.dates}</span>
+            <span class="row-plus" aria-hidden="true"><svg><use href="#i-plus" /></svg></span>
+          </button>
+          <div class="row-panel" id={id}>
+            <div class="row-body">
+              {hasSide ? (
+                <>
+                  <div>
+                    {job.focus && (
+                      <p class="row-role" style="margin-bottom:.9rem">
+                        <span lang="mn" set:html={[job.focus.mn, job.duration && `${job.duration.mn}, ${job.place?.mn}`].filter(Boolean).join(' · ')} /><span lang="en" set:html={[job.focus.en ?? job.focus.mn, job.duration && `${job.duration.en ?? job.duration.mn}, ${job.place?.en ?? job.place?.mn}`].filter(Boolean).join(' · ')} />
+                      </p>
+                    )}
+                    {bullets}
+                  </div>
+                  <div>
+                    {job.subrole && <div class="subrole"><b><T text={job.subrole.title} /></b><span>{job.subrole.dates}</span></div>}
+                    {tags}
+                  </div>
+                </>
+              ) : (
+                <>{bullets}{tags}</>
+              )}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>

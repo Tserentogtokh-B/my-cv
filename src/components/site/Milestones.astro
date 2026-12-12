@@ -1,0 +1,56 @@
+---
+// "Шагнал, боловсрол": awards timeline, education card and certificates (src/data/milestones.ts).
+import T from '../T.astro';
+import { awards, education, certificates } from '../../data/milestones';
+---
+<section class="section wrap" id="milestones">
+  <div class="section-head">
+    <p class="label" data-scramble>/milestones</p>
+    <h2 class="statement" data-split>
+      <span lang="mn">Шагнал, боловсрол</span>
+      <span lang="en">Awards &amp; education</span>
+    </h2>
+  </div>
+  <div class="ms-grid">
+    <div data-reveal>
+      <h3 class="col-title"><span lang="mn">Шагнал, тэмцээн, тэтгэлэг</span><span lang="en">Awards, competitions &amp; scholarships</span></h3>
+      <div class="timeline" id="timeline">
+        <span class="tl-progress" aria-hidden="true"></span>
+        <ol>
+          {awards.map((a) => (
+            <li class={a.scholarship ? 'sch' : undefined}>
+              <span class="tl-date"><T text={a.date} /></span>
+              <div class="tl-title"><T text={a.title} /><span class="badge"><T text={a.badge} /></span></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <div data-reveal>
+      <h3 class="col-title"><span lang="mn">Боловсрол</span><span lang="en">Education</span></h3>
+      <div class="edu">
+        <div class="edu-school"><T text={education.school} /></div>
+        <div class="edu-prog"><T text={education.program} /></div>
+        <ul class="tags">
+          {education.pills.map((p) => <li class={p.ok ? 'ok' : undefined}><T text={p.text} /></li>)}
+        </ul>
+        <p class="edu-note"><T text={education.note} /></p>
+      </div>
+      <h3 class="col-title"><span lang="mn">Сургалт, сертификат</span><span lang="en">Training &amp; certificates</span></h3>
+      <ul class="certs">
+        {certificates.map((c) => (
+          <li>
+            <div>
+              <div class="t"><T text={c.title} /></div>
+              <div class="s"><T text={c.issuer} /></div>
+            </div>
+            <div class="d">
+              {c.date}
+              {c.inProgress && <><br /><span class="now"><span class="dot" aria-hidden="true"></span><span lang="mn">Суралцаж байна</span><span lang="en">In progress</span></span></>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
